@@ -7,7 +7,7 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float speed;
     [SerializeField] float jumpSpeed;
-    private Vector2 inputDirection;
+    private Vector3 inputDirection;
     private Vector3 velocity;
     bool isJumping;
     
@@ -54,12 +54,14 @@ public class PlayerController : MonoBehaviour
 
     void HorizontalMovement(Vector2 direction)
     {
-        velocity.x = direction.x * speed; //guarda cuanto debemos movernos segun el input (a,d)
-        velocity.z = direction.y * speed; // (w,s) (como vector2 solo recibe X e Y, X=izq/derecha, conecto Y="Arriba/abajo" a la profundidad de Z)
+        Vector3 moveDirection = (transform.right * direction.x + transform.forward * direction.y);
+        velocity.x = moveDirection.x * speed; //guarda cuanto debemos movernos segun el input (a,d)
+        velocity.z = moveDirection.z * speed; // (w,s) 
     }
 
     void HorizontalMovementCancelled(InputAction.CallbackContext context) //solo se activa cuando el jugador suelta el input
     {
+        inputDirection = Vector2.zero;
         HorizontalMovement(Vector2.zero); //hacemos que la velocidad sea 0 para que el player se detenga
     }
 
@@ -84,6 +86,8 @@ public class PlayerController : MonoBehaviour
     
     void FixedUpdate()
     {
+        HorizontalMovement(inputDirection);
+        
         Vector3 currentVelocity = rigidBody.linearVelocity; //pedimos la velocidad actual del personaje
         currentVelocity.x = velocity.x; //modificamos su velocidad en x con la variable que teniamos guardada en el HorizontalMovement
         currentVelocity.z = velocity.z;
