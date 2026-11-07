@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 33824537730079500}
   - component: {fileID: 23693811526290372}
   - component: {fileID: 136486588218137092}
+  - component: {fileID: 8049346456820120512}
   m_Layer: 0
   m_Name: Oak_tree1
   m_TagString: Untagged
@@ -115,3 +116,30 @@ CapsuleCollider:
   m_Height: 8.15
   m_Direction: 1
   m_Center: {x: 0, y: 2.11, z: 0}
+--- !u!205 &8049346456820120512
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243781198178196}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.20115127
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 23693811526290372}
+  - screenRelativeHeight: 0.042807437
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 23693811526290372}
+  - screenRelativeHeight: 0.0031730882
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 23693811526290372}
+  m_Enabled: 1
