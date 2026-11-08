@@ -44,6 +44,19 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                     Deselect();
                 }
             }
+
+            if (hit.collider.tag == "Mancha")
+            {
+                if (Input.GetMouseButton(0))
+                {
+                    hit.collider.transform.GetComponent<ManchaInteract>().ActivarObjeto();
+                }
+                if (Input.GetMouseButtonUp(0))
+                {
+                    hit.collider.transform.GetComponent<ManchaInteract>().DesactivarObjeto();
+                }
+                
+            }
             
         }
 
