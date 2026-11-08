@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Trash
   - Mancha
+  - ManchaPared
   layers:
   - Default
   - TransparentFX

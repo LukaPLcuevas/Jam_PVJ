@@ -49,6 +49,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
             {
                 if (Input.GetMouseButton(0))
                 {
+                  
                     hit.collider.transform.GetComponent<ManchaInteract>().ActivarObjeto();
                 }
                 if (Input.GetMouseButtonUp(0))
@@ -57,6 +58,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                 }
                 
             }
+            
             
         }
 
@@ -96,4 +98,5 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
             detectText.SetActive(false);
         }
     }
+    
 }
