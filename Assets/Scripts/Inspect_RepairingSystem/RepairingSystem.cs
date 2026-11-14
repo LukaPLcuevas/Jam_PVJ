@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class RepairingSystem : MonoBehaviour
 {
+    [SerializeField] bool isActive;
     [SerializeField] Camera cam;
     [SerializeField] Renderer targetRenderer;
 
@@ -10,10 +11,14 @@ public class RepairingSystem : MonoBehaviour
     [SerializeField] Texture DamagedTexture;
     [SerializeField] Texture FixedTexture;
 
-    [Header("BrushSettings")] [SerializeField]
+    [Header("Brush Settings")] [SerializeField]
     int resolution = 256;
-
-    [SerializeField] int brushRadius = 32;
+    [SerializeField] private float brushRadius = 40f;
+    [SerializeField] int maxBrushRadius = 128;
+    
+    int currentRadius = 32;
+    Texture2D ringTexture;
+    bool hasHit;
 
     // ---------------------------- SHADER ----------------------------
     // "readonly" asigna el valor una vez y no se puede modificar.
@@ -21,10 +26,9 @@ public class RepairingSystem : MonoBehaviour
     static readonly int DamagedId = Shader.PropertyToID("_DamagedTexture");
     static readonly int FixedId = Shader.PropertyToID("_FixedTexture");
     static readonly int MaskId = Shader.PropertyToID("_Mask");
-
+    
     Texture2D damageMask;
     Material mat;
-    [SerializeField] bool isActive;
 
     void Start()
     {
@@ -42,7 +46,7 @@ public class RepairingSystem : MonoBehaviour
 
         if (!mat.HasProperty(FixedId) || !mat.HasProperty(DamagedId) || !mat.HasProperty(MaskId))
         {
-            Debug.LogError($"[{name}] El shader no tiene alguna propiedad");
+            Debug.LogError($"El shader de [{name}] no tiene alguna propiedad");
             return;
         }
 
@@ -60,41 +64,107 @@ public class RepairingSystem : MonoBehaviour
         damageMask.Apply();
 
         mat.SetTexture(MaskId, damageMask);
+
+        CreateRing();
     }
 
     public void SetActive(bool value) => isActive = value;
-
+    
     void Update()
     {
         if (!isActive) return;
 
         var mouse = Mouse.current;
         if (mouse == null || damageMask == null) return;
-        if (!mouse.leftButton.isPressed) return;
-
-        // La cámara lanza un rayo hacia la posición del mouse.
-        Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
-        if (!Physics.Raycast(ray, out RaycastHit hit)) return;
-        // Punto golpeado => píxeles.
-        Vector2 uv = hit.textureCoord;
         
-        // Punto central del pincel en píxeles.
-        int cx = (int)(uv.x * damageMask.width);
-        int cy = (int)(uv.y * damageMask.height);
+        Vector2 mousePos = mouse.position.ReadValue();
+        Ray ray = cam.ScreenPointToRay(mousePos);
+        hasHit = Physics.Raycast(ray, out RaycastHit hit);
 
-        // Recorro el cuadrado que rodea al centro
-        for (int offsetX = -brushRadius; offsetX <= brushRadius; offsetX++)
+        if (hasHit && hit.collider.transform.IsChildOf(transform) && hit.collider.transform != transform)
         {
-            for (int offsetY = -brushRadius; offsetY <= brushRadius; offsetY++)
+            hasHit = false;
+        }
+
+        if (hasHit)
+        {
+            Ray ray2 = cam.ScreenPointToRay(mousePos + Vector2.right * 10f);
+            if (Physics.Raycast(ray2, out RaycastHit hit2) && hit2.collider == hit.collider)
             {
-                int pixelX = cx + offsetX;
-                int pixelY = cy + offsetY;
-                if (pixelX < 0 || pixelX >= damageMask.width || pixelY < 0 || pixelY >= damageMask.height) continue;
-                damageMask.SetPixel(pixelX, pixelY, new Color(0, 0, 0, 1));
+                float texPixelsPerScreenPixel = (hit2.textureCoord2 - hit.textureCoord2).magnitude * damageMask.width / 10f;
+
+                if (texPixelsPerScreenPixel > 0.0001f)
+                {
+                    int radius = Mathf.RoundToInt(brushRadius * texPixelsPerScreenPixel);
+                    currentRadius = Mathf.Clamp(radius, 1, maxBrushRadius);
+                }
             }
         }
         
+        if (!mouse.leftButton.isPressed) return;
+        if (!hasHit) return;
+        
+        // Punto golpeado => píxeles
+        Vector2 uv = hit.textureCoord2;
+        int cx = (int)(uv.x * damageMask.width);
+        int cy = (int)(uv.y * damageMask.height);
+        
+        for (int dx = -currentRadius; dx <= currentRadius; dx++)
+        {
+            for (int dy = -currentRadius; dy <= currentRadius; dy++)
+            {
+                float dist = Mathf.Sqrt(dx * dx + dy * dy);
+                if (dist > currentRadius) continue;
+
+                int px = cx + dx;
+                int py = cy + dy;
+                if (px < 0 || px >= damageMask.width || py < 0 || py >= damageMask.height) continue;
+
+                float repair = 1f - dist / currentRadius;
+                float damage = damageMask.GetPixel(px, py).g;
+                damage = Mathf.Min(damage, 1f - repair);
+
+                damageMask.SetPixel(px, py, new Color(0, damage, 0, 1));
+            }
+        }
+
         damageMask.Apply();
     }
+
+    void CreateRing()
+    {
+        int size = 128;
+        ringTexture = new Texture2D(size, size, TextureFormat.RGBA32, false, true);
+        float center = size / 2f;
+
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float distance = Vector2.Distance(new Vector2(x, y), new Vector2(center, center)) / center;
+                bool isRing = distance <= 1f && distance >= 0.90f;
+                ringTexture.SetPixel(x, y, isRing ? Color.white : new Color(0, 0, 0, 0));
+            }
+        }
+        
+        ringTexture.Apply();
+    }
     
+    // Dibuja el radio del pincel en el juego.
+    void OnGUI()
+    {
+        if (!isActive || !hasHit || ringTexture == null) return;
+        
+        Vector2 m = Mouse.current.position.ReadValue();
+        float diameter = brushRadius * 2f;
+        
+        GUI.DrawTexture(new Rect(m.x - brushRadius, Screen.height - m.y - brushRadius, diameter, diameter), ringTexture);
+    }
+
+    void OnDestroy()
+    {
+        if (mat != null) Destroy(mat);
+        if (damageMask != null) Destroy(damageMask);
+        if (ringTexture != null) Destroy(ringTexture);
+    }
 }

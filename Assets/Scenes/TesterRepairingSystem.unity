@@ -697,13 +697,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da1a3e100522e47489806b00b5d50ce7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RepairingSystem
+  isActive: 1
   cam: {fileID: 1583165020}
   targetRenderer: {fileID: 1147891996}
   DamagedTexture: {fileID: 2800000, guid: d8bb9e8d1c78d254e8a59724ac3a4012, type: 3}
   FixedTexture: {fileID: 2800000, guid: 0d870d68e6531cd4d8db57c0fb3eeca1, type: 3}
   resolution: 512
-  brushRadius: 18
-  isActive: 0
+  brushRadius: 64
+  maxBrushRadius: 128
 --- !u!64 &1147891999
 MeshCollider:
   m_ObjectHideFlags: 0
