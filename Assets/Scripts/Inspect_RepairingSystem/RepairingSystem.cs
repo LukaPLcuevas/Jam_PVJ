@@ -5,15 +5,16 @@ public class RepairingSystem : MonoBehaviour
 {
     [SerializeField] Camera cam;
     [SerializeField] Renderer targetRenderer;
-    
-    [Header("Textures")]
+
+    [Header("Textures")] 
     [SerializeField] Texture DamagedTexture;
     [SerializeField] Texture FixedTexture;
-    
-    [Header("BrushSettings")]
-    [SerializeField] int resolution = 256;
-    [SerializeField] int brushRadius = 64;
-    
+
+    [Header("BrushSettings")] [SerializeField]
+    int resolution = 256;
+
+    [SerializeField] int brushRadius = 32;
+
     // ---------------------------- SHADER ----------------------------
     // "readonly" asigna el valor una vez y no se puede modificar.
     // "int" porque unity reconoce las propiedades el shader como un número.
@@ -23,7 +24,7 @@ public class RepairingSystem : MonoBehaviour
 
     Texture2D damageMask;
     Material mat;
-    bool isActive;
+    [SerializeField] bool isActive;
 
     void Start()
     {
@@ -31,70 +32,69 @@ public class RepairingSystem : MonoBehaviour
         {
             cam = Camera.main;
         }
-        
+
         if (targetRenderer == null)
         {
             targetRenderer = GetComponent<Renderer>();
         }
-        
+
         mat = targetRenderer.material;
-        
+
         if (!mat.HasProperty(FixedId) || !mat.HasProperty(DamagedId) || !mat.HasProperty(MaskId))
         {
             Debug.LogError($"[{name}] El shader no tiene alguna propiedad");
             return;
         }
-        
+
         mat.SetTexture(DamagedId, DamagedTexture);
         mat.SetTexture(FixedId, FixedTexture);
-        
+
         damageMask = new Texture2D(resolution, resolution, TextureFormat.RGBA32, false, true);
         damageMask.wrapMode = TextureWrapMode.Clamp;
         damageMask.filterMode = FilterMode.Bilinear;
-        
+
         var pixels = new Color32[resolution * resolution];
-        // 255 "g" = máscara visible. El objeto se ve roto.
+        // 255 "g" = máscara visible. El objeto se debe ver roto.
         for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(0, 255, 0, 255);
         damageMask.SetPixels32(pixels);
         damageMask.Apply();
 
         mat.SetTexture(MaskId, damageMask);
     }
-    
+
     public void SetActive(bool value) => isActive = value;
-    
-    /*void Update()
+
+    void Update()
     {
+        if (!isActive) return;
+
         var mouse = Mouse.current;
         if (mouse == null || damageMask == null) return;
         if (!mouse.leftButton.isPressed) return;
 
+        // La cámara lanza un rayo hacia la posición del mouse.
         Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
         if (!Physics.Raycast(ray, out RaycastHit hit)) return;
-
+        // Punto golpeado => píxeles.
         Vector2 uv = hit.textureCoord;
+        
+        // Punto central del pincel en píxeles.
         int cx = (int)(uv.x * damageMask.width);
         int cy = (int)(uv.y * damageMask.height);
 
-        for (int dx = -brushRadius; dx <= brushRadius; dx++)
+        // Recorro el cuadrado que rodea al centro
+        for (int offsetX = -brushRadius; offsetX <= brushRadius; offsetX++)
         {
-            for (int dy = -brushRadius; dy <= brushRadius; dy++)
+            for (int offsetY = -brushRadius; offsetY <= brushRadius; offsetY++)
             {
-                float dist = Mathf.Sqrt(dx * dx + dy * dy);
-                if (dist > brushRadius) continue;
-
-                int px = cx + dx;
-                int py = cy + dy;
-                if (px < 0 || px >= damageMask.width || py < 0 || py >= damageMask.height) continue;
-
-                float repair = 1f - dist / brushRadius;
-                float damage = damageMask.GetPixel(px, py).g;
-                damage = Mathf.Min(damage, 1f - repair);
-
-                damageMask.SetPixel(px, py, new Color(0, damage, 0, 1));
+                int pixelX = cx + offsetX;
+                int pixelY = cy + offsetY;
+                if (pixelX < 0 || pixelX >= damageMask.width || pixelY < 0 || pixelY >= damageMask.height) continue;
+                damageMask.SetPixel(pixelX, pixelY, new Color(0, 0, 0, 1));
             }
         }
-
+        
         damageMask.Apply();
-    }*/
+    }
+    
 }
