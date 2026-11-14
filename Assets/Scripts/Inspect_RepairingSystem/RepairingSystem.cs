@@ -13,7 +13,7 @@ public class RepairingSystem : MonoBehaviour
 
     [Header("Brush Settings")] [SerializeField]
     int resolution = 256;
-    [SerializeField] private float brushRadius = 40f;
+    [SerializeField] private float screenBrushRadius = 40f;
     [SerializeField] int maxBrushRadius = 128;
     
     int currentRadius = 32;
@@ -81,7 +81,8 @@ public class RepairingSystem : MonoBehaviour
         Ray ray = cam.ScreenPointToRay(mousePos);
         hasHit = Physics.Raycast(ray, out RaycastHit hit);
 
-        if (hasHit && hit.collider.transform.IsChildOf(transform) && hit.collider.transform != transform)
+        // Si golpeé y NO es este objeto ni un hijo, lo ignoro.
+        if (hasHit && !hit.collider.transform.IsChildOf(transform))
         {
             hasHit = false;
         }
@@ -91,11 +92,11 @@ public class RepairingSystem : MonoBehaviour
             Ray ray2 = cam.ScreenPointToRay(mousePos + Vector2.right * 10f);
             if (Physics.Raycast(ray2, out RaycastHit hit2) && hit2.collider == hit.collider)
             {
-                float texPixelsPerScreenPixel = (hit2.textureCoord2 - hit.textureCoord2).magnitude * damageMask.width / 10f;
+                float texPixelsPerScreenPixel = (hit2.textureCoord - hit.textureCoord).magnitude * damageMask.width / 10f;
 
                 if (texPixelsPerScreenPixel > 0.0001f)
                 {
-                    int radius = Mathf.RoundToInt(brushRadius * texPixelsPerScreenPixel);
+                    int radius = Mathf.RoundToInt(screenBrushRadius * texPixelsPerScreenPixel);
                     currentRadius = Mathf.Clamp(radius, 1, maxBrushRadius);
                 }
             }
@@ -105,7 +106,7 @@ public class RepairingSystem : MonoBehaviour
         if (!hasHit) return;
         
         // Punto golpeado => píxeles
-        Vector2 uv = hit.textureCoord2;
+        Vector2 uv = hit.textureCoord;
         int cx = (int)(uv.x * damageMask.width);
         int cy = (int)(uv.y * damageMask.height);
         
@@ -156,9 +157,9 @@ public class RepairingSystem : MonoBehaviour
         if (!isActive || !hasHit || ringTexture == null) return;
         
         Vector2 m = Mouse.current.position.ReadValue();
-        float diameter = brushRadius * 2f;
+        float diameter = screenBrushRadius * 2f;
         
-        GUI.DrawTexture(new Rect(m.x - brushRadius, Screen.height - m.y - brushRadius, diameter, diameter), ringTexture);
+        GUI.DrawTexture(new Rect(m.x - screenBrushRadius, Screen.height - m.y - screenBrushRadius, diameter, diameter), ringTexture);
     }
 
     void OnDestroy()

@@ -1,39 +1,121 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class InspectSystem : MonoBehaviour
 {
+    [Header("Camera Settings")]
     [SerializeField] Camera cam;
-    [SerializeField] Transform objectToInspect;
-    [SerializeField] float rotationSpeed = 100f;
+    [SerializeField] Transform inspectPivot;
+    [SerializeField] float rotationSpeed = 0.3f;
+    Key exitKey = Key.E;
 
     [Header("Zoom")]
-    [SerializeField] float zoomSpeed = 0.02f;   // sensibilidad de la rueda
-    [Tooltip("Lo más cerca que puede estar")]
+    [SerializeField] float zoomSpeed = 0.02f;  
     [SerializeField] float minDistance = 0.8f;
-    [SerializeField] float maxDistance = 3f;     // lo más lejos
+    [SerializeField] float maxDistance = 3f; 
     [SerializeField] float zoomSmoothing = 10f;
-
+    
     Vector2 previousMousePosition;
     float targetDistance;
+    Vector3 pivotDefaultLocalPosition;
+    Transform current;
+    Transform originalParent;
+    Vector3 originalPosition;
+    Quaternion originalRotation;
+    RepairingSystem currentRepair;
+    
+    bool isInspecting;
+    // ---------------------------- TESTEO ----------------------------
+    [SerializeField] Transform testItem; 
 
     void Start()
     {
-        targetDistance = Vector3.Distance(cam.transform.position, objectToInspect.position);
+        if (cam == null)
+        {
+            cam = Camera.main;
+        }
+        
+        pivotDefaultLocalPosition = inspectPivot.localPosition;
+        
+        // ---------------------------- TESTEO ----------------------------
+        if (testItem != null)
+        {
+            Inspect(testItem);
+        }
     }
-
+    
     void Update()
     {
         var mouse = Mouse.current;
-        if (mouse == null) return;
+        if (mouse == null || !isInspecting) return;
+
+        var keyboard = Keyboard.current;
+        if (keyboard != null && keyboard[exitKey].wasPressedThisFrame)
+        {
+            StopInspect();
+            return;
+        }
 
         HandleRotation(mouse);
         HandleZoom(mouse);
     }
 
+
+    public void Inspect(Transform item)
+    {
+        if (isInspecting)
+        {
+            return;
+        }
+        
+        isInspecting = true;
+        
+        current = item;
+        originalParent = item.parent;
+        originalPosition = item.position;
+        originalRotation = item.rotation;
+        
+        inspectPivot.localPosition = pivotDefaultLocalPosition;
+        inspectPivot.localRotation = Quaternion.identity;
+        
+        Bounds b = GetBounds(item);
+        item.position += inspectPivot.position - b.center;
+        item.SetParent(inspectPivot, true);
+        
+        targetDistance = Vector3.Distance(cam.transform.position, inspectPivot.position);
+        
+        currentRepair = item.GetComponentInChildren<RepairingSystem>();
+        
+        if (currentRepair != null)
+        {
+            currentRepair.SetActive(true);
+        }
+    }
+
+    void StopInspect()
+    {
+        if (!isInspecting)
+        {
+            return;
+        }
+        
+        isInspecting = false;
+
+        if (currentRepair != null)
+        {
+            currentRepair.SetActive(false);
+        }
+        
+        current.SetParent(originalParent, true);
+        current.position = originalPosition;
+        current.rotation = originalRotation;
+
+        current = null;
+        currentRepair = null;
+    }
     void HandleRotation(Mouse mouse)
     {
-        // Clic derecho gira; el izquierdo queda libre para reparar
         if (mouse.rightButton.wasPressedThisFrame)
         {
             previousMousePosition = mouse.position.ReadValue();
@@ -42,13 +124,11 @@ public class InspectSystem : MonoBehaviour
         if (mouse.rightButton.isPressed)
         {
             Vector2 currentMousePosition = mouse.position.ReadValue();
-            Vector2 deltaMousePosition = currentMousePosition - previousMousePosition;
+            Vector2 delta = currentMousePosition - previousMousePosition;
 
-            float rotationX = deltaMousePosition.y * rotationSpeed * Time.deltaTime;
-            float rotationY = deltaMousePosition.x * rotationSpeed * Time.deltaTime;
-
-            Quaternion rotation = Quaternion.Euler(rotationX, rotationY, 0);
-            objectToInspect.rotation = rotation * objectToInspect.rotation;
+            // Gira respecto a la cámara, así "derecha" siempre es derecha.
+            inspectPivot.Rotate(cam.transform.up, -delta.x * rotationSpeed, Space.World);
+            inspectPivot.Rotate(cam.transform.right, delta.y * rotationSpeed, Space.World);
 
             previousMousePosition = currentMousePosition;
         }
@@ -56,7 +136,7 @@ public class InspectSystem : MonoBehaviour
 
     void HandleZoom(Mouse mouse)
     {
-        float scroll = mouse.scroll.ReadValue().y;   // ~120 por "click" de rueda
+        float scroll = mouse.scroll.ReadValue().y;
 
         if (scroll != 0f)
         {
@@ -64,12 +144,29 @@ public class InspectSystem : MonoBehaviour
             targetDistance = Mathf.Clamp(targetDistance, minDistance, maxDistance);
         }
 
-        // Mover el objeto sobre la línea cámara -> objeto, con suavizado
+        // Mover el pivote sobre la línea cámara -> pivote, con suavizado
         Vector3 camPos = cam.transform.position;
-        Vector3 dir = (objectToInspect.position - camPos).normalized;
-        float currentDistance = Vector3.Distance(camPos, objectToInspect.position);
-        float newDistance = Mathf.Lerp(currentDistance, targetDistance, zoomSmoothing * Time.deltaTime);
+        Vector3 dir = (inspectPivot.position - camPos).normalized;
+        float currentDistance = Vector3.Distance(camPos, inspectPivot.position);
 
-        objectToInspect.position = camPos + dir * newDistance;
+        float t = 1f - Mathf.Exp(-zoomSmoothing * Time.deltaTime);
+        float newDistance = Mathf.Lerp(currentDistance, targetDistance, t);
+
+        inspectPivot.position = camPos + dir * newDistance;
+    }
+    Bounds GetBounds(Transform transform)
+    {
+        
+        // Junta los renderers del objeto y sus hijos. Si no hay, devuelve una caja vacía.
+        var renderers = transform.GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0)
+        {
+            return new Bounds(transform.position, Vector3.zero);
+        }
+
+        // Empieza con la caja del primero y la agranda para que abarque a todos.
+        Bounds b = renderers[0].bounds;
+        for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
+        return b;
     }
 }
