@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     private Vector3 inputDirection;
     private Vector3 velocity;
     bool isJumping;
+    public bool canMove = true;
     
     [Header("Ground")]
     [SerializeField] private Vector3 groundCheckSize;
@@ -54,9 +55,12 @@ public class PlayerController : MonoBehaviour
 
     void HorizontalMovement(Vector2 direction)
     {
-        Vector3 moveDirection = (transform.right * direction.x + transform.forward * direction.y);
-        velocity.x = moveDirection.x * speed; //guarda cuanto debemos movernos segun el input (a,d)
-        velocity.z = moveDirection.z * speed; // (w,s) 
+        if (canMove)
+        {
+            Vector3 moveDirection = (transform.right * direction.x + transform.forward * direction.y);
+            velocity.x = moveDirection.x * speed; //guarda cuanto debemos movernos segun el input (a,d)
+            velocity.z = moveDirection.z * speed; // (w,s)  
+        }
     }
 
     void HorizontalMovementCancelled(InputAction.CallbackContext context) //solo se activa cuando el jugador suelta el input

@@ -411,6 +411,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: WoodenWall_Gate
       objectReference: {fileID: 0}
+    - target: {fileID: 1138608581691166, guid: b79b83d11a775684889f7af98f7d3284, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1138608581691166, guid: b79b83d11a775684889f7af98f7d3284, type: 3}
+      propertyPath: m_TagString
+      value: Door
+      objectReference: {fileID: 0}
     - target: {fileID: 1160935208418228, guid: b79b83d11a775684889f7af98f7d3284, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -1287,8 +1295,12 @@ PrefabInstance:
       value: TownGate
       objectReference: {fileID: 0}
     - target: {fileID: 1870342349812024, guid: 4047ab01be7298e4e827f73bf31ba088, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1870342349812024, guid: 4047ab01be7298e4e827f73bf31ba088, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Door
       objectReference: {fileID: 0}
     - target: {fileID: 4438656222355180, guid: 4047ab01be7298e4e827f73bf31ba088, type: 3}
       propertyPath: m_LocalScale.x
@@ -2358,9 +2370,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4566574725437515319, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
+      propertyPath: jumpSpeed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 140.79
+      value: 165.05
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2368,23 +2384,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 161.88
+      value: 155.686
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7177719
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.69627845
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2392,7 +2408,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 88.258
       objectReference: {fileID: 0}
     - target: {fileID: 5369745199552249919, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -2432,6 +2448,7 @@ MonoBehaviour:
   limit: 5
   pointer: {fileID: 2800000, guid: ffc68e82f61cfbf4f94540023d130cef, type: 3}
   detectText: {fileID: 1630675583}
+  listObjectives: {fileID: 0}
 --- !u!1 &1397357711 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5121261594680611611, guid: 8f71c65da202a1548a8734589db5f6fa, type: 3}
@@ -3376,7 +3393,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1411527346138856, guid: d672b850d7f71f2448bb7af726bbdf56, type: 3}
       propertyPath: m_TagString
-      value: Door_1
+      value: Door
       objectReference: {fileID: 0}
     - target: {fileID: 4902859508139858, guid: d672b850d7f71f2448bb7af726bbdf56, type: 3}
       propertyPath: m_LocalScale.x
@@ -3611,7 +3628,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1660576024499988, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_TagString
-      value: Door_3
+      value: Door
       objectReference: {fileID: 0}
     - target: {fileID: 4041425554424330, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_LocalScale.x

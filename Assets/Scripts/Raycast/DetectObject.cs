@@ -77,32 +77,12 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                         trash = 0; 
                         break;
                     
-                    
-                    
-                    
-                    //--------------------------Cambio de escenas por Clikc--------------------------------------
-                    
-                    //case "Door_1":
-                       // SceneManager.LoadScene("Scenes/Level1"); 
-                       // break;
-                    
-                   //case "Door_2":
-                       // SceneManager.LoadScene("Scenes/Level2"); 
-                       // break;
-                    
-                    //case "Door_3":
-                       // SceneManager.LoadScene("Scenes/Level3"); 
-                       // break;
-                    
-                    //case "Door_4":
-                       // SceneManager.LoadScene("Scenes/Level4"); 
-                       // break;
-                    
-                    //case "Door_Menu":
-                       // SceneManager.LoadScene("Scenes/MainLevel");  
-                       // break;
-                        
-                    
+                    case "Door":
+                        LevelChanger levelChanger = hit.collider.GetComponent<LevelChanger>();
+                        if (levelChanger != null)
+                            levelChanger.ChangeLevel();
+                        Deselect();
+                        break;
                     
                 }
                 
