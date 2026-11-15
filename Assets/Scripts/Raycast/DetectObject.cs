@@ -1,6 +1,7 @@
 using UnityEngine;
 
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class DetectObject : MonoBehaviour  // este script va en la camara del player
 {
@@ -29,23 +30,8 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
         {
             Deselect();
             SelectdObject(hit.transform);
-
-            if (hit.collider.tag == "Trash" && Keyboard.current.eKey.wasPressedThisFrame) //debe tener el tag Trash
-            {
-                if(hit.collider.name == "Dump") //el Nombre debe ser el mismo que el objeto
-                {
-                    trash = 0;
-                    Debug.Log("clear");
-                }
-                else if (trash < limit)
-                {
-                    trash++;
-                    hit.collider.GetComponent<Object>().ActivateObject();
-                    Deselect();
-                }
-            }
-
-            if (hit.collider.tag == "Mancha")
+            
+            if (hit.collider.tag == "Mancha")       // AUN NO ESTA INTEGRADO EN EL SWICH, PORQUE NO ENCUENTRO DONDE PROBARLO
             {
                 if (Input.GetMouseButton(0))
                 {
@@ -58,7 +44,55 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                 }
                 
             }
-            
+
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                switch (hit.collider.tag)
+                {
+                    //----------------------------Mecanicas---------------------------
+                    case "Trash":
+                        if (trash < limit)
+                        {
+                            trash++;
+                            Debug.Log("trash");
+                            
+                            Object obj = hit.collider.GetComponent<Object>();
+                            if (obj != null)
+                            {
+                                obj.ActivateObject();
+                            }
+                            
+                        }
+                        break;
+                    
+                    
+                    //--------------------------Cambio de escenas por Clikc--------------------------------------
+                    
+                    //case "Door_1":
+                        SceneManager.LoadScene("Scenes/Level1"); 
+                        break;
+                    
+                   //case "Door_2":
+                        SceneManager.LoadScene("Scenes/Level2"); 
+                        break;
+                    
+                    //case "Door_3":
+                        SceneManager.LoadScene("Scenes/Level3"); 
+                        break;
+                    
+                    //case "Door_4":
+                        SceneManager.LoadScene("Scenes/Level4"); 
+                        break;
+                    
+                    //case "Door_Menu":
+                        SceneManager.LoadScene("Scenes/MainLevel");  
+                        break;
+                        
+                    
+                    
+                }
+                
+            }
             
         }
 

@@ -7,6 +7,11 @@ TagManager:
   - Trash
   - Mancha
   - ManchaPared
+  - Door_1
+  - Door_2
+  - Door_3
+  - Door_4
+  - Door_Menu
   layers:
   - Default
   - TransparentFX
