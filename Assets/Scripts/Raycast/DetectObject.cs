@@ -1,7 +1,7 @@
 using UnityEngine;
 
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
+
 
 public class DetectObject : MonoBehaviour  // este script va en la camara del player
 {
@@ -13,6 +13,9 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     public Texture2D pointer; // imagen del puntero
     public GameObject detectText;
     private Color originalColor;
+    
+    
+    public ListObjectives listObjectives;
     
     
     GameObject previousColor = null; //es el ultimo color que reconocio (originalcolor)
@@ -55,6 +58,9 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                         {
                             trash++;
                             Debug.Log("trash");
+
+                            if (listObjectives != null) listObjectives.UpdateUI("Trash");
+                            
                             
                             Object obj = hit.collider.GetComponent<Object>();
                             if (obj != null)
@@ -62,31 +68,39 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                                 obj.ActivateObject();
                             }
                             
+                            Deselect();
+                            
                         }
                         break;
+                    
+                    case "Dump": 
+                        trash = 0; 
+                        break;
+                    
+                    
                     
                     
                     //--------------------------Cambio de escenas por Clikc--------------------------------------
                     
                     //case "Door_1":
-                        SceneManager.LoadScene("Scenes/Level1"); 
-                        break;
+                       // SceneManager.LoadScene("Scenes/Level1"); 
+                       // break;
                     
                    //case "Door_2":
-                        SceneManager.LoadScene("Scenes/Level2"); 
-                        break;
+                       // SceneManager.LoadScene("Scenes/Level2"); 
+                       // break;
                     
                     //case "Door_3":
-                        SceneManager.LoadScene("Scenes/Level3"); 
-                        break;
+                       // SceneManager.LoadScene("Scenes/Level3"); 
+                       // break;
                     
                     //case "Door_4":
-                        SceneManager.LoadScene("Scenes/Level4"); 
-                        break;
+                       // SceneManager.LoadScene("Scenes/Level4"); 
+                       // break;
                     
                     //case "Door_Menu":
-                        SceneManager.LoadScene("Scenes/MainLevel");  
-                        break;
+                       // SceneManager.LoadScene("Scenes/MainLevel");  
+                       // break;
                         
                     
                     
