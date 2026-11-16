@@ -12,10 +12,4 @@ public class MenuLogic : MonoBehaviour
     {
         SceneManager.LoadScene("StartMenu");
     }
-
-    public void RestartGame()
-    {
-        //clear de las variables
-        SceneManager.LoadScene("MainLevel");
-    }
 }
