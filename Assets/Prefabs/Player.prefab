@@ -199,6 +199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   speed: 5
   jumpSpeed: 4
+  canMove: 1
   groundCheckSize: {x: 1, y: 0.58, z: 1}
   groundCheckOffset: {x: 0, y: -1, z: 0}
   groundMask:
@@ -219,6 +220,7 @@ GameObject:
   - component: {fileID: 9050366650273062458}
   - component: {fileID: 4629981258903231111}
   - component: {fileID: 3093560401061245730}
+  - component: {fileID: 6325334032891685567}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -358,4 +360,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
   lookActionReference: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   mouseSensitivity: 70
+  canLook: 1
   playerBody: {fileID: 5369745199552249919}
+--- !u!114 &6325334032891685567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5733770937265674679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d6d0f91aa3c9c14bab161e869e32bcf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetectObject
+  distance: 1.5
+  trash: 0
+  limit: 5
+  pointer: {fileID: 2800000, guid: ffc68e82f61cfbf4f94540023d130cef, type: 3}
+  detectText: {fileID: 0}
+  listObjectives: {fileID: 0}

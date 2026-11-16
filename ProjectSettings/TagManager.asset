@@ -9,6 +9,7 @@ TagManager:
   - ManchaPared
   - Door_Menu
   - Door
+  - Dump
   layers:
   - Default
   - TransparentFX

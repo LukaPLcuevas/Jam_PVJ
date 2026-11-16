@@ -15,7 +15,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     private Color originalColor;
     
     
-    public ListObjectives listObjectives;
+    public MissionList listObjectives; // scrip mission list CAMBIADO
     
     
     GameObject previousColor = null; //es el ultimo color que reconocio (originalcolor)
