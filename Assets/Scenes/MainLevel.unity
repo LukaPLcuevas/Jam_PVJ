@@ -2370,6 +2370,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3093560401061245730, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
+      propertyPath: mouseSensitivity
+      value: 40
+      objectReference: {fileID: 0}
     - target: {fileID: 4566574725437515319, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: jumpSpeed
       value: 5
@@ -2418,37 +2422,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6325334032891685567, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
+      propertyPath: detectText
+      value: 
+      objectReference: {fileID: 1630675583}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5733770937265674679, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1378955082}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
---- !u!1 &1378955081 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5733770937265674679, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
-  m_PrefabInstance: {fileID: 1378955080}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1378955082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1378955081}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0d6d0f91aa3c9c14bab161e869e32bcf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectObject
-  distance: 1.5
-  trash: 0
-  limit: 5
-  pointer: {fileID: 2800000, guid: ffc68e82f61cfbf4f94540023d130cef, type: 3}
-  detectText: {fileID: 1630675583}
-  listObjectives: {fileID: 0}
 --- !u!1 &1397357711 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5121261594680611611, guid: 8f71c65da202a1548a8734589db5f6fa, type: 3}
