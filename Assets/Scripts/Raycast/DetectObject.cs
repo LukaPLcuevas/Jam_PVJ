@@ -84,6 +84,8 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                         Deselect();
                         break;
                     
+                    
+                    
                 }
                 
             }

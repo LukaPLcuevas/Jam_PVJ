@@ -8,6 +8,8 @@ public class ManchaInteract : MonoBehaviour
 
     public float dureza;
     
+    public MissionList listObjectives;
+    
     
     
 
@@ -29,6 +31,7 @@ public class ManchaInteract : MonoBehaviour
     {
        
         Destroy(gameObject);
+        if (listObjectives != null) listObjectives.UpdateUI("Mancha");
     }
 
     public void DesactivarObjeto()
