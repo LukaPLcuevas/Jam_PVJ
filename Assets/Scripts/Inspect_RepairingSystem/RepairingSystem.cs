@@ -7,40 +7,42 @@ public class RepairingSystem : MonoBehaviour
     [SerializeField] Camera cam;
     [SerializeField] Renderer targetRenderer;
 
-    [Header("Textures")] 
+    [Header("Textures")]
     [SerializeField] Texture DamagedTexture;
     [SerializeField] Texture FixedTexture;
 
-    [Header("Brush Settings")] [SerializeField]
-    int resolution = 256;
-    [SerializeField] private float screenBrushRadius = 40f;
+    [Header("Brush Settings")]
+    [SerializeField] int resolution = 256;
+    [SerializeField] float screenBrushRadius = 40f;
     [SerializeField] int maxBrushRadius = 128;
-    
-    int currentRadius = 32;
-    Texture2D ringTexture;
-    bool hasHit;
+
+    [Header("Progreso")]
+    [SerializeField, Range(0f, 1f)] float completeAmount = 0.85f;  // cuánto hay que reparar para darlo por listo
+    public string missionKey = "Repair";   // debe coincidir con el "Tag Objec" de la misión
+    public bool counted;                   // ya se sumó a la lista (para no sumarlo dos veces)
 
     // ---------------------------- SHADER ----------------------------
-    // "readonly" asigna el valor una vez y no se puede modificar.
-    // "int" porque unity reconoce las propiedades el shader como un número.
     static readonly int DamagedId = Shader.PropertyToID("_DamagedTexture");
     static readonly int FixedId = Shader.PropertyToID("_FixedTexture");
     static readonly int MaskId = Shader.PropertyToID("_Mask");
-    
+
+    // Daño (canal G, 0-255) por debajo de este valor cuenta como "reparado"
+    const byte RepairedThreshold = 80;
+
     Texture2D damageMask;
+    Color32[] maskPixels;      // copia de la máscara en memoria: se edita aquí y se sube de una vez
+    int repairedCount;         // cuántos píxeles ya están reparados
     Material mat;
+
+    int currentRadius = 32;
+    Texture2D ringTexture;
+    bool hasHit;
+    int activatedFrame = -1;
 
     void Start()
     {
-        if (cam == null)
-        {
-            cam = Camera.main;
-        }
-
-        if (targetRenderer == null)
-        {
-            targetRenderer = GetComponent<Renderer>();
-        }
+        if (cam == null) cam = Camera.main;
+        if (targetRenderer == null) targetRenderer = GetComponent<Renderer>();
 
         mat = targetRenderer.material;
 
@@ -57,10 +59,10 @@ public class RepairingSystem : MonoBehaviour
         damageMask.wrapMode = TextureWrapMode.Clamp;
         damageMask.filterMode = FilterMode.Bilinear;
 
-        var pixels = new Color32[resolution * resolution];
-        // 255 "g" = máscara visible. El objeto se debe ver roto.
-        for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(0, 255, 0, 255);
-        damageMask.SetPixels32(pixels);
+        // 255 en "g" = daño total. El objeto se ve roto.
+        maskPixels = new Color32[resolution * resolution];
+        for (int i = 0; i < maskPixels.Length; i++) maskPixels[i] = new Color32(0, 255, 0, 255);
+        damageMask.SetPixels32(maskPixels);
         damageMask.Apply();
 
         mat.SetTexture(MaskId, damageMask);
@@ -68,15 +70,42 @@ public class RepairingSystem : MonoBehaviour
         CreateRing();
     }
 
-    public void SetActive(bool value) => isActive = value;
-    
+    public void SetActive(bool value)
+    {
+        isActive = value;
+        if (value) activatedFrame = Time.frameCount;   // para ignorar el clic que abrió la inspección
+    }
+
+    public float GetProgress()
+    {
+        if (maskPixels == null) return 0f;
+        return (float)repairedCount / maskPixels.Length;
+    }
+
+    public bool IsComplete()
+    {
+        return GetProgress() >= completeAmount;
+    }
+
+    // Deja el objeto 100% reparado (lo que falte por pintar)
+    public void FinishRepair()
+    {
+        if (damageMask == null) return;
+
+        for (int i = 0; i < maskPixels.Length; i++) maskPixels[i] = new Color32(0, 0, 0, 255);
+        repairedCount = maskPixels.Length;
+
+        damageMask.SetPixels32(maskPixels);
+        damageMask.Apply();
+    }
+
     void Update()
     {
         if (!isActive) return;
 
         var mouse = Mouse.current;
         if (mouse == null || damageMask == null) return;
-        
+
         Vector2 mousePos = mouse.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(mousePos);
         hasHit = Physics.Raycast(ray, out RaycastHit hit);
@@ -89,10 +118,11 @@ public class RepairingSystem : MonoBehaviour
 
         if (hasHit)
         {
+            // Segundo rayo 10 px a la derecha: así sé cuántos píxeles de textura equivalen a 1 de pantalla
             Ray ray2 = cam.ScreenPointToRay(mousePos + Vector2.right * 10f);
             if (Physics.Raycast(ray2, out RaycastHit hit2) && hit2.collider == hit.collider)
             {
-                float texPixelsPerScreenPixel = (hit2.textureCoord - hit.textureCoord).magnitude * damageMask.width / 10f;
+                float texPixelsPerScreenPixel = (hit2.textureCoord - hit.textureCoord).magnitude * resolution / 10f;
 
                 if (texPixelsPerScreenPixel > 0.0001f)
                 {
@@ -101,35 +131,62 @@ public class RepairingSystem : MonoBehaviour
                 }
             }
         }
-        
+
         if (!mouse.leftButton.isPressed) return;
         if (!hasHit) return;
-        
-        // Punto golpeado => píxeles
-        Vector2 uv = hit.textureCoord;
-        int cx = (int)(uv.x * damageMask.width);
-        int cy = (int)(uv.y * damageMask.height);
-        
-        for (int dx = -currentRadius; dx <= currentRadius; dx++)
+        if (Time.frameCount == activatedFrame) return;   // ignora el clic que abrió la inspección
+
+        Paint(hit.textureCoord);
+    }
+
+    void Paint(Vector2 uv)
+    {
+        int cx = (int)(uv.x * resolution);
+        int cy = (int)(uv.y * resolution);
+        int r = currentRadius;
+        int radiusSqr = r * r;
+
+        // Recorro solo el cuadrado del pincel, recortado a los bordes de la textura
+        int minX = Mathf.Max(cx - r, 0);
+        int maxX = Mathf.Min(cx + r, resolution - 1);
+        int minY = Mathf.Max(cy - r, 0);
+        int maxY = Mathf.Min(cy + r, resolution - 1);
+
+        bool changed = false;
+
+        for (int py = minY; py <= maxY; py++)
         {
-            for (int dy = -currentRadius; dy <= currentRadius; dy++)
+            for (int px = minX; px <= maxX; px++)
             {
-                float dist = Mathf.Sqrt(dx * dx + dy * dy);
-                if (dist > currentRadius) continue;
+                int dx = px - cx;
+                int dy = py - cy;
+                int distSqr = dx * dx + dy * dy;
+                if (distSqr > radiusSqr) continue;   // fuera del círculo (sin calcular raíz)
 
-                int px = cx + dx;
-                int py = cy + dy;
-                if (px < 0 || px >= damageMask.width || py < 0 || py >= damageMask.height) continue;
+                // Centro = daño 0, borde = daño 255
+                float repair = 1f - Mathf.Sqrt(distSqr) / r;
+                byte newDamage = (byte)Mathf.RoundToInt((1f - repair) * 255f);
 
-                float repair = 1f - dist / currentRadius;
-                float damage = damageMask.GetPixel(px, py).g;
-                damage = Mathf.Min(damage, 1f - repair);
+                int index = py * resolution + px;
+                byte oldDamage = maskPixels[index].g;
 
-                damageMask.SetPixel(px, py, new Color(0, damage, 0, 1));
+                // El daño solo puede bajar, nunca subir
+                if (newDamage >= oldDamage) continue;
+
+                maskPixels[index] = new Color32(0, newDamage, 0, 255);
+                changed = true;
+
+                // Cuento el píxel como reparado justo cuando cruza el umbral
+                if (oldDamage >= RepairedThreshold && newDamage < RepairedThreshold) repairedCount++;
             }
         }
 
-        damageMask.Apply();
+        // Subo la textura a la GPU solo si algo cambió
+        if (changed)
+        {
+            damageMask.SetPixels32(maskPixels);
+            damageMask.Apply();
+        }
     }
 
     void CreateRing()
@@ -147,18 +204,20 @@ public class RepairingSystem : MonoBehaviour
                 ringTexture.SetPixel(x, y, isRing ? Color.white : new Color(0, 0, 0, 0));
             }
         }
-        
+
         ringTexture.Apply();
     }
-    
+
     // Dibuja el radio del pincel en el juego.
     void OnGUI()
     {
-        if (!isActive || !hasHit || ringTexture == null) return;
-        
+        // OnGUI corre varias veces por frame; solo dibujo en el Repaint
+        if (Event.current.type != EventType.Repaint) return;
+        if (!isActive || !hasHit || ringTexture == null || Mouse.current == null) return;
+
         Vector2 m = Mouse.current.position.ReadValue();
         float diameter = screenBrushRadius * 2f;
-        
+
         GUI.DrawTexture(new Rect(m.x - screenBrushRadius, Screen.height - m.y - screenBrushRadius, diameter, diameter), ringTexture);
     }
 
