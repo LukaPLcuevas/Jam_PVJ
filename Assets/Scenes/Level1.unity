@@ -3050,6 +3050,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2136292764557419303, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+      propertyPath: m_text
+      value: TEXT
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+      propertyPath: m_fontSize
+      value: 20.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 20.6
+      objectReference: {fileID: 0}
     - target: {fileID: 5881177762711530353, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
       propertyPath: m_Name
       value: Canva - List
