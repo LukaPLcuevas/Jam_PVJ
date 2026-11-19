@@ -10,10 +10,6 @@ TagManager:
   - Door_Menu
   - Door
   - Dump
-  - Door_3
-  - Door_4
-  - Door_2
-  - Repairable
   layers:
   - Default
   - TransparentFX

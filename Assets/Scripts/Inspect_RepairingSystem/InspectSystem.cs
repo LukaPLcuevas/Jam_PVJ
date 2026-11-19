@@ -1,50 +1,65 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class InspectSystem : MonoBehaviour
 {
     [Header("Camera Settings")]
     [SerializeField] Camera cam;
-    [SerializeField] Transform inspectPivot;
+    [SerializeField] Transform inspectPivot;   
     [SerializeField] float rotationSpeed = 0.3f;
     Key exitKey = Key.E;
 
     [Header("Zoom")]
-    [SerializeField] float zoomSpeed = 0.02f;  
-    [SerializeField] float minDistance = 0.8f;
-    [SerializeField] float maxDistance = 3f; 
+    [SerializeField] float startDistance = 1.2f;   
+    [SerializeField] float zoomSpeed = 0.02f;
+    [SerializeField] float minDistance = 0.5f;
+    [SerializeField] float maxDistance = 2.5f;
     [SerializeField] float zoomSmoothing = 10f;
     
+    [Header("Script References")]
+    [SerializeField] CameraController cameraController;
+    [SerializeField] PlayerController playerController;
+    [SerializeField] DetectObject detectObject;
+    [SerializeField] MissionList missionList;
+
+    [Header("UI")]
+    [SerializeField] TextMeshProUGUI inspectText;
+
     Vector2 previousMousePosition;
     float targetDistance;
-    Vector3 pivotDefaultLocalPosition;
+    float currentDistance;
     Transform current;
     Transform originalParent;
     Vector3 originalPosition;
     Quaternion originalRotation;
     RepairingSystem currentRepair;
-    
-    bool isInspecting;
+
+    Rigidbody playerRb;
+    RigidbodyConstraints savedConstraints;
+    float lastProgress;
+
+    public bool isInspecting;
+
     // ---------------------------- TESTEO ----------------------------
-    [SerializeField] Transform testItem; 
+    [SerializeField] Transform testItem;
 
     void Start()
     {
-        if (cam == null)
-        {
-            cam = Camera.main;
-        }
-        
-        pivotDefaultLocalPosition = inspectPivot.localPosition;
-        
+        if (cam == null) cam = Camera.main;
+        if (cameraController == null) cameraController = GetComponent<CameraController>();
+        if (detectObject == null) detectObject = GetComponent<DetectObject>();
+        if (playerController == null) playerController = GetComponentInParent<PlayerController>();
+        if (missionList == null && detectObject != null) missionList = detectObject.listObjectives;
+
+        playerRb = playerController.GetComponent<Rigidbody>();
+
+        if (inspectText != null) inspectText.gameObject.SetActive(false);
+
         // ---------------------------- TESTEO ----------------------------
-        if (testItem != null)
-        {
-            Inspect(testItem);
-        }
+        if (testItem != null) Inspect(testItem);
     }
-    
+
     void Update()
     {
         var mouse = Mouse.current;
@@ -59,61 +74,120 @@ public class InspectSystem : MonoBehaviour
 
         HandleRotation(mouse);
         HandleZoom(mouse);
+        RefreshText();
     }
-
 
     public void Inspect(Transform item)
     {
-        if (isInspecting)
-        {
-            return;
-        }
-        
+        if (isInspecting) return;
+
         isInspecting = true;
-        
+        FreezePlayer(true);
+
         current = item;
         originalParent = item.parent;
         originalPosition = item.position;
         originalRotation = item.rotation;
-        
-        inspectPivot.localPosition = pivotDefaultLocalPosition;
-        inspectPivot.localRotation = Quaternion.identity;
-        
+
+        // La cámara queda congelada. Coloco el pivote en el mundo, al centro.
+        currentDistance = Mathf.Clamp(startDistance, minDistance, maxDistance);
+        targetDistance = currentDistance;
+        inspectPivot.rotation = Quaternion.identity;
+        PlacePivot();
+
+        // Centro el modelo en el pivote para que gire por el centro.
         Bounds b = GetBounds(item);
         item.position += inspectPivot.position - b.center;
         item.SetParent(inspectPivot, true);
-        
-        targetDistance = Vector3.Distance(cam.transform.position, inspectPivot.position);
-        
+
         currentRepair = item.GetComponentInChildren<RepairingSystem>();
-        
-        if (currentRepair != null)
+        if (currentRepair != null) currentRepair.SetActive(true);
+
+        lastProgress = -1f;
+        if (inspectText != null)
         {
-            currentRepair.SetActive(true);
+            inspectText.gameObject.SetActive(true);
+            inspectText.text = "E para salir";
         }
     }
 
     void StopInspect()
     {
-        if (!isInspecting)
-        {
-            return;
-        }
-        
+        if (!isInspecting) return;
+
         isInspecting = false;
 
         if (currentRepair != null)
         {
             currentRepair.SetActive(false);
+            
+            if (currentRepair.IsComplete())
+            {
+                currentRepair.FinishRepair();
+
+                if (!currentRepair.counted)
+                {
+                    currentRepair.counted = true;
+                    if (missionList != null) missionList.UpdateUI(currentRepair.missionKey);
+                }
+            }
         }
-        
+
         current.SetParent(originalParent, true);
         current.position = originalPosition;
         current.rotation = originalRotation;
 
         current = null;
         currentRepair = null;
+
+        if (inspectText != null) inspectText.gameObject.SetActive(false);
+        FreezePlayer(false);
     }
+    
+    void FreezePlayer(bool freeze)
+    {
+        cameraController.canLook = !freeze;
+        playerController.canMove = !freeze;
+        detectObject.enabled = !freeze;
+
+        if (freeze)
+        {
+            detectObject.detectText.SetActive(false);
+
+            // Congelo el Rigidbody.
+            playerRb.linearVelocity = Vector3.zero;
+            savedConstraints = playerRb.constraints;
+            playerRb.constraints = RigidbodyConstraints.FreezeAll;
+        }
+        else
+        {
+            playerRb.constraints = savedConstraints;
+            playerRb.linearVelocity = Vector3.zero;
+        }
+
+        // Mouse libre para reparar. Al salir vuelve a bloquearse
+        Cursor.lockState = freeze ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = freeze;
+    }
+
+    // Pone el pivote delante de la cámara, en el centro de la pantalla.
+    void PlacePivot()
+    {
+        inspectPivot.position = cam.transform.position + cam.transform.forward * currentDistance;
+    }
+
+    void RefreshText()
+    {
+        if (inspectText == null || currentRepair == null) return;
+        
+        float progress = currentRepair.GetProgress();
+        if (progress == lastProgress) return;
+        lastProgress = progress;
+
+        if (currentRepair.IsComplete()) inspectText.text = "¡Listo! Presiona E para terminar";
+        else inspectText.text = $"Reparado: {Mathf.RoundToInt(progress * 100f)}%   (E para salir)";
+    }
+
     void HandleRotation(Mouse mouse)
     {
         if (mouse.rightButton.wasPressedThisFrame)
@@ -126,7 +200,7 @@ public class InspectSystem : MonoBehaviour
             Vector2 currentMousePosition = mouse.position.ReadValue();
             Vector2 delta = currentMousePosition - previousMousePosition;
 
-            // Gira respecto a la cámara, así "derecha" siempre es derecha.
+            // Gira respecto a la cámara.
             inspectPivot.Rotate(cam.transform.up, -delta.x * rotationSpeed, Space.World);
             inspectPivot.Rotate(cam.transform.right, delta.y * rotationSpeed, Space.World);
 
@@ -140,31 +214,24 @@ public class InspectSystem : MonoBehaviour
 
         if (scroll != 0f)
         {
-            targetDistance -= scroll * zoomSpeed;    // rueda hacia arriba = acercar
+            targetDistance -= scroll * zoomSpeed;
             targetDistance = Mathf.Clamp(targetDistance, minDistance, maxDistance);
         }
 
-        // Mover el pivote sobre la línea cámara -> pivote, con suavizado
-        Vector3 camPos = cam.transform.position;
-        Vector3 dir = (inspectPivot.position - camPos).normalized;
-        float currentDistance = Vector3.Distance(camPos, inspectPivot.position);
-
         float t = 1f - Mathf.Exp(-zoomSmoothing * Time.deltaTime);
-        float newDistance = Mathf.Lerp(currentDistance, targetDistance, t);
+        currentDistance = Mathf.Lerp(currentDistance, targetDistance, t);
 
-        inspectPivot.position = camPos + dir * newDistance;
+        PlacePivot();
     }
-    Bounds GetBounds(Transform transform)
+
+    Bounds GetBounds(Transform t)
     {
-        
-        // Junta los renderers del objeto y sus hijos. Si no hay, devuelve una caja vacía.
-        var renderers = transform.GetComponentsInChildren<Renderer>();
+        var renderers = t.GetComponentsInChildren<Renderer>();
         if (renderers.Length == 0)
         {
-            return new Bounds(transform.position, Vector3.zero);
+            return new Bounds(t.position, Vector3.zero);
         }
 
-        // Empieza con la caja del primero y la agranda para que abarque a todos.
         Bounds b = renderers[0].bounds;
         for (int i = 1; i < renderers.Length; i++) b.Encapsulate(renderers[i].bounds);
         return b;
