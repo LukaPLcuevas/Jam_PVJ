@@ -18,8 +18,6 @@ public class RepairingSystem : MonoBehaviour
     
     public string missionKey = "Repairable";
     public bool counted;
-    [SerializeField, Range(0f, 1f)] float completeAmount = 0.60f;
-    int repairedCount;
     
     int currentRadius = 32;
     Texture2D ringTexture;
@@ -74,8 +72,6 @@ public class RepairingSystem : MonoBehaviour
     }
 
     public void SetActive(bool value) => isActive = value;
-    public float GetProgress() { return (float)repairedCount / (resolution * resolution); }
-    public bool IsComplete() { return GetProgress() >= completeAmount; }
     
     void Update()
     {
@@ -99,7 +95,7 @@ public class RepairingSystem : MonoBehaviour
             Ray ray2 = cam.ScreenPointToRay(mousePos + Vector2.right * 10f);
             if (Physics.Raycast(ray2, out RaycastHit hit2) && hit2.collider == hit.collider)
             {
-                float texPixelsPerScreenPixel = (hit2.textureCoord - hit.textureCoord).magnitude * damageMask.width / 10f;
+                float texPixelsPerScreenPixel = (hit2.textureCoord2 - hit.textureCoord2).magnitude * damageMask.width / 10f;
 
                 if (texPixelsPerScreenPixel > 0.0001f)
                 {
@@ -113,7 +109,7 @@ public class RepairingSystem : MonoBehaviour
         if (!hasHit) return;
         
         // Punto golpeado => píxeles
-        Vector2 uv = hit.textureCoord;
+        Vector2 uv = hit.textureCoord2;
         int cx = (int)(uv.x * damageMask.width);
         int cy = (int)(uv.y * damageMask.height);
         
@@ -182,7 +178,5 @@ public class RepairingSystem : MonoBehaviour
         for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(0, 0, 0, 255);
         damageMask.SetPixels32(pixels);
         damageMask.Apply();
-        repairedCount = resolution * resolution;
     }
 }
-

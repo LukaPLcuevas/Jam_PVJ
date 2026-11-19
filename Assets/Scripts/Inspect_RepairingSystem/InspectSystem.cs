@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
 
 public class InspectSystem : MonoBehaviour
 {
@@ -23,9 +22,6 @@ public class InspectSystem : MonoBehaviour
     [SerializeField] DetectObject detectObject;
     [SerializeField] MissionList missionList;
 
-    [Header("UI")]
-    [SerializeField] TextMeshProUGUI inspectText;
-
     Vector2 previousMousePosition;
     float targetDistance;
     float currentDistance;
@@ -37,7 +33,6 @@ public class InspectSystem : MonoBehaviour
 
     Rigidbody playerRb;
     RigidbodyConstraints savedConstraints;
-    float lastProgress;
 
     public bool isInspecting;
 
@@ -53,8 +48,6 @@ public class InspectSystem : MonoBehaviour
         if (missionList == null && detectObject != null) missionList = detectObject.listObjectives;
 
         playerRb = playerController.GetComponent<Rigidbody>();
-
-        if (inspectText != null) inspectText.gameObject.SetActive(false);
 
         // ---------------------------- TESTEO ----------------------------
         if (testItem != null) Inspect(testItem);
@@ -74,7 +67,6 @@ public class InspectSystem : MonoBehaviour
 
         HandleRotation(mouse);
         HandleZoom(mouse);
-        RefreshText();
     }
 
     public void Inspect(Transform item)
@@ -102,13 +94,6 @@ public class InspectSystem : MonoBehaviour
 
         currentRepair = item.GetComponentInChildren<RepairingSystem>();
         if (currentRepair != null) currentRepair.SetActive(true);
-
-        lastProgress = -1f;
-        if (inspectText != null)
-        {
-            inspectText.gameObject.SetActive(true);
-            inspectText.text = "E para salir";
-        }
     }
 
     void StopInspect()
@@ -120,16 +105,12 @@ public class InspectSystem : MonoBehaviour
         if (currentRepair != null)
         {
             currentRepair.SetActive(false);
-            
-            if (currentRepair.IsComplete())
-            {
-                currentRepair.FinishRepair();
+            currentRepair.FinishRepair();
 
-                if (!currentRepair.counted)
-                {
-                    currentRepair.counted = true;
-                    if (missionList != null) missionList.UpdateUI(currentRepair.missionKey);
-                }
+            if (!currentRepair.counted)
+            {
+                currentRepair.counted = true;
+                if (missionList != null) missionList.UpdateUI(currentRepair.missionKey);
             }
         }
 
@@ -139,8 +120,7 @@ public class InspectSystem : MonoBehaviour
 
         current = null;
         currentRepair = null;
-
-        if (inspectText != null) inspectText.gameObject.SetActive(false);
+        
         FreezePlayer(false);
     }
     
@@ -174,18 +154,6 @@ public class InspectSystem : MonoBehaviour
     void PlacePivot()
     {
         inspectPivot.position = cam.transform.position + cam.transform.forward * currentDistance;
-    }
-
-    void RefreshText()
-    {
-        if (inspectText == null || currentRepair == null) return;
-        
-        float progress = currentRepair.GetProgress();
-        if (progress == lastProgress) return;
-        lastProgress = progress;
-
-        if (currentRepair.IsComplete()) inspectText.text = "¡Listo! Presiona E para terminar";
-        else inspectText.text = $"Reparado: {Mathf.RoundToInt(progress * 100f)}%   (E para salir)";
     }
 
     void HandleRotation(Mouse mouse)

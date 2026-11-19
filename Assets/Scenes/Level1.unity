@@ -983,7 +983,6 @@ MonoBehaviour:
   playerController: {fileID: 2146382073}
   detectObject: {fileID: 721408420}
   missionList: {fileID: 1638967609}
-  inspectText: {fileID: 1300928810}
   isInspecting: 0
   testItem: {fileID: 0}
 --- !u!114 &721408427
@@ -1498,6 +1497,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1941421725817072, guid: 8ce6d858b0b6faf49a9aeb8265f3f5b4, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4330351019733198, guid: 8ce6d858b0b6faf49a9aeb8265f3f5b4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.7604094
@@ -1581,12 +1584,11 @@ MonoBehaviour:
   targetRenderer: {fileID: 974761448}
   DamagedTexture: {fileID: 2800000, guid: 73a256323410e534195e896f4a18f530, type: 3}
   FixedTexture: {fileID: 2800000, guid: 59d20c52a0709d04a9c8ea5046916d21, type: 3}
-  resolution: 256
+  resolution: 512
   screenBrushRadius: 40
   maxBrushRadius: 128
   missionKey: Repairable
   counted: 0
-  completeAmount: 0.85
 --- !u!64 &974761452
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2865,6 +2867,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1714253030691962, guid: bb94340bd6b78c044b8b6f772e321649, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4286209532176036, guid: bb94340bd6b78c044b8b6f772e321649, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.0515904
@@ -2948,12 +2954,11 @@ MonoBehaviour:
   targetRenderer: {fileID: 1639192653}
   DamagedTexture: {fileID: 2800000, guid: 73a256323410e534195e896f4a18f530, type: 3}
   FixedTexture: {fileID: 2800000, guid: 59d20c52a0709d04a9c8ea5046916d21, type: 3}
-  resolution: 256
+  resolution: 512
   screenBrushRadius: 40
   maxBrushRadius: 128
   missionKey: Repairable
   counted: 0
-  completeAmount: 0.85
 --- !u!64 &1639192657
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3010,7 +3015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
       propertyPath: objectives.Array.data[2].target
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
       propertyPath: objectives.Array.data[1].tagObjec
@@ -3453,12 +3458,11 @@ MonoBehaviour:
   targetRenderer: {fileID: 1881421125}
   DamagedTexture: {fileID: 2800000, guid: d92deb70c50cd6a4d9b28a0cac788912, type: 3}
   FixedTexture: {fileID: 2800000, guid: adb060d3b36b4c04ab88084b119735af, type: 3}
-  resolution: 256
+  resolution: 512
   screenBrushRadius: 40
   maxBrushRadius: 128
   missionKey: Repairable
   counted: 0
-  completeAmount: 0.85
 --- !u!64 &1881421128
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3806,12 +3810,11 @@ MonoBehaviour:
   targetRenderer: {fileID: 2065422348}
   DamagedTexture: {fileID: 2800000, guid: d92deb70c50cd6a4d9b28a0cac788912, type: 3}
   FixedTexture: {fileID: 2800000, guid: adb060d3b36b4c04ab88084b119735af, type: 3}
-  resolution: 256
+  resolution: 512
   screenBrushRadius: 40
   maxBrushRadius: 128
   missionKey: Repairable
   counted: 0
-  completeAmount: 0.85
 --- !u!1 &2127801034
 GameObject:
   m_ObjectHideFlags: 0
