@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 public class RepairInteract : MonoBehaviour
 {
     [SerializeField] InspectSystem inspectSystem;
-    [SerializeField] LayerMask repairMask;      // layer "Repairable"
-    [SerializeField] float distance = 1.5f;     // igual que DetectObject
+    [SerializeField] LayerMask repairMask; 
+    [SerializeField] float distance = 1.5f;
 
     void Start()
     {
@@ -33,6 +33,13 @@ public class RepairInteract : MonoBehaviour
         if (repair == null)
         {
             Debug.Log($"golpeé {hit.collider.name} pero no tiene RepairingSystem");
+            return;
+        }
+
+        // Ya reparado: no se vuelve a abrir.
+        if (repair.counted)
+        {
+            Debug.Log($"{repair.name} ya está reparado");
             return;
         }
 
