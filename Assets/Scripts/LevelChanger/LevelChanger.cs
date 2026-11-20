@@ -13,9 +13,21 @@ public enum LevelNumber
 public class LevelChanger : MonoBehaviour
 {
     [SerializeField] LevelNumber levelNumber;
-    public Collider triggerCollider;
+
+    void Start()
+    {
+        //cuando vuelva a cargar el nivel principal si el collider esta dentro de la lista de niveles visitados, se apaga
+        //si el nombre fuera main, todas las puertas con ese enum se apagarian. por eso lo excluimos
+        if (levelNumber != LevelNumber.Main && MainLevelManager.Instance.doneLevels.Contains(levelNumber.ToString()))
+        {
+            gameObject.layer = LayerMask.NameToLayer("Default");
+        }
+    }
     public void ChangeLevel()
     {
+        gameObject.layer = LayerMask.NameToLayer("Default");
+        MainLevelManager.Instance.ChangedLevel(levelNumber);
+        
         switch (levelNumber)
         {
             case LevelNumber.Main:
@@ -37,6 +49,5 @@ public class LevelChanger : MonoBehaviour
             default:
                 throw new ArgumentOutOfRangeException();
         }
-        triggerCollider.enabled = false;
     }
 }

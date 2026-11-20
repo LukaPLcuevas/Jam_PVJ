@@ -1054,7 +1054,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelCompletion
   missionList: {fileID: 1638967609}
-  exitCollider: {fileID: 669145659}
   tasksDone: 0
   maxTasks: 0
 --- !u!114 &669145658
@@ -1070,28 +1069,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelChanger
   levelNumber: 0
-  triggerCollider: {fileID: 669145659}
---- !u!65 &669145659
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 669145646}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5268728, y: 2.1082928, z: 0.64433247}
-  m_Center: {x: 0.731322, y: 0.118681505, z: 0.25393417}
 --- !u!1001 &708694897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2937,9 +2914,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1832490024717426, guid: 0af388c5f7d3fe8418aecd4b47e51d62, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 669145659}
-    - targetCorrespondingSourceObject: {fileID: 1832490024717426, guid: 0af388c5f7d3fe8418aecd4b47e51d62, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 669145658}
     - targetCorrespondingSourceObject: {fileID: 1832490024717426, guid: 0af388c5f7d3fe8418aecd4b47e51d62, type: 3}
       insertIndex: -1
@@ -3321,7 +3295,7 @@ PrefabInstance:
     - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
       propertyPath: missionText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2128225768}
     - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
       propertyPath: iconsColor.a
       value: 0.5411765
@@ -3340,7 +3314,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
       propertyPath: objectives.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
       propertyPath: objectives.Array.data[0].target
@@ -3365,7 +3339,7 @@ PrefabInstance:
     - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
       propertyPath: objectives.Array.data[0].iconsImage
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1490565762}
     - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
       propertyPath: objectives.Array.data[1].iconsImage
       value: 
@@ -4511,6 +4485,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+--- !u!114 &2128225768 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+  m_PrefabInstance: {fileID: 2128225767}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &2146382073 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4566574725437515319, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}

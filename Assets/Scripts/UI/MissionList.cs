@@ -60,10 +60,10 @@ public class MissionList : MonoBehaviour
                 TriggerIconColor(obj.iconsImage);
             }
 
-            if (!obj.completed && obj.current >= obj.target * obj.donePercentage)
+            if (!obj.completed && obj.current >= obj.target * obj.donePercentage) //la primera vez que el player sobrepase el % minimo
             {
                 obj.completed = true;
-                OnTaskComplete?.Invoke();
+                OnTaskComplete?.Invoke(); //invocamos el evento que usaremos en level completion
             }
         }
         else
