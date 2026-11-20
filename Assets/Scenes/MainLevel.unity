@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: e934ab5edd015ae46b54917ebcd58c53, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -2422,6 +2422,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6325334032891685567, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
+      propertyPath: pointer
+      value: 
+      objectReference: {fileID: 2800000, guid: afddd79efb4a49e45ad00162fbd4a392, type: 3}
     - target: {fileID: 6325334032891685567, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: detectText
       value: 
