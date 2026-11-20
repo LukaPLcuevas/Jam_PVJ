@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using System.Collections.Generic;
 using TMPro;
 using System.Collections;
+using System;
 
 public class MissionList : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class MissionList : MonoBehaviour
         public string description; //Ejemplo, recolectar basura
         public int current; //cantidad que lleva
         public int target; //cantidad que necesita
+        public float donePercentage;
+        public bool completed;
 
         public Image iconsImage; //ponemos la imagen del icono
 
@@ -28,6 +31,8 @@ public class MissionList : MonoBehaviour
     private Dictionary<string, Mission> missionDicti = new Dictionary<string, Mission>();
     private Dictionary<Image, Coroutine> activeColor = new Dictionary<Image, Coroutine>();
 
+    public event Action OnTaskComplete;
+
     void Awake()
     {
         foreach (var obj in objectives)
@@ -40,8 +45,7 @@ public class MissionList : MonoBehaviour
 
         RefreshDisplay();
     }
-
-   
+    
     public void UpdateUI(string key, int amount = 1)
     {
         if (missionDicti.ContainsKey(key))
@@ -56,9 +60,10 @@ public class MissionList : MonoBehaviour
                 TriggerIconColor(obj.iconsImage);
             }
 
-            if (obj.current >= obj.target)
+            if (!obj.completed && obj.current >= obj.target * obj.donePercentage)
             {
-                Debug.Log($" completado {obj.description}");
+                obj.completed = true;
+                OnTaskComplete?.Invoke();
             }
         }
         else

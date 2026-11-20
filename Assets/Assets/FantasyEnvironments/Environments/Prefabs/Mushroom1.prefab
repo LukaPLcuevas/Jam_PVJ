@@ -55,5 +55,62 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: bdeb79af937bc3940958acedeb2e5c15, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 354686272056626541}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: bdeb79af937bc3940958acedeb2e5c15, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7939945095417143358}
   m_SourcePrefab: {fileID: 100100000, guid: bdeb79af937bc3940958acedeb2e5c15, type: 3}
+--- !u!1 &1031654717077781723 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: bdeb79af937bc3940958acedeb2e5c15, type: 3}
+  m_PrefabInstance: {fileID: 1031654717077813883}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &354686272056626541
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1031654717077781723}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.13167718
+  m_Height: 0.5055427
+  m_Direction: 1
+  m_Center: {x: -0.02, y: 0.18724298, z: 0.12}
+--- !u!136 &7939945095417143358
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1031654717077781723}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.16535988
+  m_Height: 0.53402394
+  m_Direction: 1
+  m_Center: {x: 0.0022091568, y: 0.17300233, z: -0.050454646}

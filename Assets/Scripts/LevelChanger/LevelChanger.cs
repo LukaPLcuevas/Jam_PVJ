@@ -19,7 +19,6 @@ public class LevelChanger : MonoBehaviour
         switch (levelNumber)
         {
             case LevelNumber.Main:
-                //comprobar si tiene las variables necesarias para irse
                 SceneManager.LoadScene("MainLevel");
                 break;
             case LevelNumber.One:
