@@ -36,10 +36,10 @@ public class RepairingSystem : MonoBehaviour
     Color32[] maskPixels;
     int repairedCount;
 
-    // Calcula cuanto llevas reparado.
+    // Calcula cuanto llevas reparado
     public float RepairedPercent => damageData == null ? 0f : (float)repairedCount / damageData.Length;
 
-    // Calcula si está al mínimo para completar la tarea.
+    // Calcula si está al mínimo para completar la tarea
     public bool IsRepairedEnough => RepairedPercent >= requiredPercent;
 
     // ---------------------------- SHADER ----------------------------
@@ -52,7 +52,7 @@ public class RepairingSystem : MonoBehaviour
 
     void Start()
     {
-        // El texto de progreso empieza oculto.
+        // El texto de progreso empieza oculto
         if (progressText != null) progressText.gameObject.SetActive(false);
 
         if (cam == null)
@@ -80,7 +80,7 @@ public class RepairingSystem : MonoBehaviour
         damageMask.wrapMode = TextureWrapMode.Clamp;
         damageMask.filterMode = FilterMode.Bilinear;
 
-        // 255 "g" = máscara visible. El objeto se ve roto.
+        // 255 "g" = máscara visible. El objeto se ve roto
         maskPixels = new Color32[resolution * resolution];
         for (int i = 0; i < maskPixels.Length; i++) maskPixels[i] = new Color32(0, 255, 0, 255);
         damageMask.SetPixels32(maskPixels);
@@ -95,7 +95,7 @@ public class RepairingSystem : MonoBehaviour
         CreateRing();
     }
 
-    // Prende o apaga la reparación y el texto de progreso.
+    // Prende o apaga la reparación y el texto de progreso
     public void SetActive(bool value)
     {
         isActive = value;
@@ -117,7 +117,7 @@ public class RepairingSystem : MonoBehaviour
         Ray ray = cam.ScreenPointToRay(mousePos);
         hasHit = Physics.Raycast(ray, out RaycastHit hit);
 
-        // Si golpeé y NO es este objeto ni un hijo, lo ignoro.
+        // Si golpeé y NO es este objeto ni un hijo, lo ignoro
         if (hasHit && !hit.collider.transform.IsChildOf(transform))
         {
             hasHit = false;
@@ -166,7 +166,7 @@ public class RepairingSystem : MonoBehaviour
 
                 if (damage < oldDamage)
                 {
-                    // Cuenta el píxel como reparado solo la primera vez que cruza el umbral.
+                    // Cuenta el píxel como reparado solo la primera vez que cruza el umbral
                     if (oldDamage > repairedLimit && damage <= repairedLimit) repairedCount++;
 
                     damageData[idx] = damage;
@@ -202,7 +202,7 @@ public class RepairingSystem : MonoBehaviour
         ringTexture.Apply();
     }
 
-    // Dibuja solo el radio del pincel.
+    // Dibuja solo el radio del pincel
     void OnGUI()
     {
         if (!isActive || !hasHit || ringTexture == null) return;
@@ -223,7 +223,7 @@ public class RepairingSystem : MonoBehaviour
         if (ringTexture != null) Destroy(ringTexture);
     }
 
-    // Completa visualmente lo que falte (se llama solo si se alcanzó el mínimo).
+    // Completa visualmente lo que falte (se llama solo si se alcanzó el mínimo)
     public void FinishRepair()
     {
         if (damageMask == null) return;
