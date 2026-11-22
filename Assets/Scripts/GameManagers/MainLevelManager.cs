@@ -8,6 +8,8 @@ public class MainLevelManager : MonoBehaviour
     
     public string idActualSpawn = "";
 
+    public int completeLevels = 0; 
+
     void Awake()
     {
         if (Instance == null)
@@ -32,5 +34,12 @@ public class MainLevelManager : MonoBehaviour
         }
         
         idActualSpawn = levelName; //y el spawn va a corresponder al numero del nivel del que acaban de salir
+    }
+
+    public void ResetData()
+    {
+        completeLevels = 0;
+        doneLevels.Clear();
+        idActualSpawn = "";
     }
 }

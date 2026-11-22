@@ -4511,8 +4511,8 @@ Light:
   m_Color: {r: 0.84313726, g: 0.65882355, b: 0.21960784, a: 1}
   m_Intensity: 1
   m_Range: 3.27
-  m_SpotAngle: 70
-  m_InnerSpotAngle: 22.291983
+  m_SpotAngle: 85.848564
+  m_InnerSpotAngle: 11.123168
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 0
@@ -4571,13 +4571,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1721367560}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.28503326, y: 0.13344285, z: -0.02483026, w: -0.94885856}
-  m_LocalPosition: {x: 7.102, y: 2.445, z: 4.18}
+  m_LocalRotation: {x: -0.014634741, y: 0.9987, z: -0.048691474, w: 0.003666802}
+  m_LocalPosition: {x: 8.755, y: 2.445, z: -2.61}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 33.198, y: 343.398, z: -1.983}
+  m_LocalEulerAnglesHint: {x: 5.575, y: 179.496, z: -1.704}
 --- !u!1 &1732060575
 GameObject:
   m_ObjectHideFlags: 0
@@ -4647,10 +4647,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -5962,7 +5962,7 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.8867924, g: 0.7580773, b: 0.20914902, a: 1}
-  m_Intensity: 4.5
+  m_Intensity: 5.5
   m_Range: 10.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -6025,7 +6025,7 @@ Transform:
   m_GameObject: {fileID: 1988547736}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.097, y: 6.093, z: 1.564}
+  m_LocalPosition: {x: 8.506, y: 5.258, z: 1.564}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6394,7 +6394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
       propertyPath: m_fontSize
-      value: 22
+      value: 26
       objectReference: {fileID: 0}
     - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
       propertyPath: m_margin.w
@@ -6430,7 +6430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
       propertyPath: m_fontSizeBase
-      value: 22
+      value: 26
       objectReference: {fileID: 0}
     - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
       propertyPath: m_sharedMaterial

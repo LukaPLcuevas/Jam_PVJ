@@ -27,6 +27,7 @@ public class LevelCompletion : MonoBehaviour
         if (tasksDone >= maxTasks) //si se completan todas las tareas
         {
             gameObject.layer = LayerMask.NameToLayer("Raycast Detect"); //se cambia la layer para que el jugador se vaya
+            MainLevelManager.Instance.completeLevels++;
             //poner un sonido que indique que se puede salir del nivel
             //aca puedo poner un evento y llamarlo en el main level para cambiar las luces
         }

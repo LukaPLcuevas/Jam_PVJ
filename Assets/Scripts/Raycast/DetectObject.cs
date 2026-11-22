@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 
 public class DetectObject : MonoBehaviour  // este script va en la camara del player
@@ -154,7 +155,11 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                         Deselect();
                         break;
                     
-                    
+                    case "Mushroom":
+                        SceneManager.LoadScene("Victory");
+                        Cursor.lockState = CursorLockMode.None;
+                        Cursor.visible = true;
+                        break;
                     
                 }
                 
