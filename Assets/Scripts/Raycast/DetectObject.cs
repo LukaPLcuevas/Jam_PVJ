@@ -122,7 +122,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
 
     void OnGUI() // puntero, activacion y desactivacion del texto
     {
-        Rect rect = new Rect(Screen.width / 2, Screen.height / 2, pointer.width, pointer.height);
+        /*Rect rect = new Rect(Screen.width / 2, Screen.height / 2, pointer.width, pointer.height);
         GUI.DrawTexture(rect, pointer);
         if (previousColor)
         {
@@ -132,7 +132,17 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
         else
         {
             detectText.SetActive(false);
-        }
+        }*/
+        
+        Rect rect = new Rect(
+            (Screen.width - pointer.width) / 2f,
+            (Screen.height - pointer.height) / 2f,
+            pointer.width,
+            pointer.height
+        );
+        GUI.DrawTexture(rect, pointer);
+
+        detectText.SetActive(previousColor != null);
     }
     
 }
