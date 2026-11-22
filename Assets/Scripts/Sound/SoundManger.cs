@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.SceneManagement;
 
 public class SoundManger : MonoBehaviour
 {
@@ -42,6 +43,10 @@ public class SoundManger : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        
+     
+        
+        
     }
     
     public void PlaySound(SoundType sound)
@@ -86,6 +91,7 @@ public class SoundManger : MonoBehaviour
             }
             case SoundType.trash:
             {
+                
                 return trash;
             }
             case SoundType.door:
@@ -96,6 +102,12 @@ public class SoundManger : MonoBehaviour
                 return null;
         }
     }
+    
+    
+  
+
+ 
+    
 
 
     

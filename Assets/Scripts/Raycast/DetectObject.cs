@@ -81,8 +81,10 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                         break;
                     
                     case "Door":
+                     
                         LevelChanger levelChanger = hit.collider.GetComponent<LevelChanger>();
                         SoundManger.Instance.PlaySound(SoundManger.SoundType.door);
+                        
                         if (levelChanger != null)
                             levelChanger.ChangeLevel();
                         Deselect();

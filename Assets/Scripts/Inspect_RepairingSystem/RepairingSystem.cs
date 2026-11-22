@@ -167,6 +167,8 @@ public class RepairingSystem : MonoBehaviour
 
     void OnDestroy()
     {
+        
+       
         if (mat != null) Destroy(mat);
         if (damageMask != null) Destroy(damageMask);
         if (ringTexture != null) Destroy(ringTexture);

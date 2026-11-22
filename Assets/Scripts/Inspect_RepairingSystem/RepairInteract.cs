@@ -40,6 +40,7 @@ public class RepairInteract : MonoBehaviour
         if (repair.counted)
         {
             Debug.Log($"{repair.name} ya está reparado");
+            
             return;
         }
 

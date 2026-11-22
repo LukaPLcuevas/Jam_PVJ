@@ -5,6 +5,7 @@ public class MenuLogic : MonoBehaviour
 {
     public void StartGame()
     {
+        SoundManger.Instance.PlaySound(SoundManger.SoundType.click);
         SceneManager.LoadScene("MainLevel");
     }
     
