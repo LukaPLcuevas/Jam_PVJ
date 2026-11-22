@@ -2222,7 +2222,7 @@ PrefabInstance:
     - target: {fileID: 6325334032891685567, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: pointer
       value: 
-      objectReference: {fileID: 2800000, guid: afddd79efb4a49e45ad00162fbd4a392, type: 3}
+      objectReference: {fileID: 2800000, guid: 9503823697d7e5642968de2e3c108d6b, type: 3}
     - target: {fileID: 6325334032891685567, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: distance
       value: 2
@@ -5142,7 +5142,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1902099177}
   m_Layer: 0
-  m_Name: --------Envirement---------
+  m_Name: --------Environment---------
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5980,6 +5980,10 @@ PrefabInstance:
       value: -213.94434
       objectReference: {fileID: 0}
     - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 9e5586d7b9b45774fbb7b78095905074, type: 2}
+    - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
       propertyPath: m_fontColor.b
       value: 0
       objectReference: {fileID: 0}
@@ -5996,8 +6000,16 @@ PrefabInstance:
       value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 6837125869650364038, guid: 9e5586d7b9b45774fbb7b78095905074, type: 2}
+    - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4278190080
+      objectReference: {fileID: 0}
+    - target: {fileID: 5514964929756208911, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5881177762711530353, guid: e0bb0f121667a2b44b5dd07549c3dcd0, type: 3}
       propertyPath: m_Name
@@ -6173,6 +6185,7 @@ SceneRoots:
   - {fileID: 1721367563}
   - {fileID: 871413575}
   - {fileID: 1020891981}
+  - {fileID: 1253263874}
   - {fileID: 1885058309}
   - {fileID: 1284094448}
   - {fileID: 366741694}
@@ -6180,7 +6193,6 @@ SceneRoots:
   - {fileID: 2128225767}
   - {fileID: 1787890601}
   - {fileID: 462013641}
-  - {fileID: 1253263874}
   - {fileID: 1141945526}
   - {fileID: 811005472}
   - {fileID: 1892041342}
