@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 
@@ -14,6 +14,19 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     public GameObject detectText;
     private Color originalColor;
     
+    //--------------------------- parpadeo icono
+    public Image iconTrash;
+    public Color colorLimit = Color. lightBlue;
+    private Color originalColorLimit;
+    
+    
+    //--------------color basurero
+    public Renderer Dump;
+    public Color colorLimitDump = Color.red;
+    private Color  originalColorLimitDump;
+    
+    
+    
     
     public MissionList listObjectives; // scrip mission list CAMBIADO
     
@@ -24,6 +37,19 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     {
         mask = LayerMask.GetMask("Raycast Detect", "Repairable"); //deben estar en la layer Raycast Detect
         detectText.SetActive(false);
+        
+        
+        if (Dump != null)  //nos referimos al original color 
+        {
+            originalColorLimitDump = Dump.material.color;
+        }
+        
+        if (iconTrash != null)
+        {
+            originalColorLimit = iconTrash.color;
+        }
+        
+        
     }
 
     void Update()
@@ -69,25 +95,53 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                         {
                             
                             trash++;
-                            Debug.Log("trash");
+                            Debug.Log($"Basura en inventario: {trash}/{limit}");
+                            
+                            if (trash >= limit && Dump != null)
+                            {
+                                Dump.material.color = colorLimitDump;
+                            }
 
-                            if (listObjectives != null) listObjectives.UpdateUI("Trash");
+                            ColorTrashIcon();
                             
-                            
+
+                           
                             Object obj = hit.collider.GetComponent<Object>();
                             if (obj != null)
                             {
                                 obj.ActivateObject();
                             }
-                            
+
                             Deselect();
                             
                         }
                         break;
                     
                     case "Dump": 
-                        trash = 0; 
-                        SoundManger.Instance.PlaySound(SoundManger.SoundType.trash);
+                        int dumpedAmount = Mathf.RoundToInt(trash);
+
+                        if (dumpedAmount > 0)
+                        {
+                            trash = 0;
+                            ColorTrashIcon();
+
+                            if (Dump != null)
+                            {
+                                Dump.material.color = originalColorLimitDump;
+                                originalColor = originalColorLimitDump;
+                            }
+
+                            if (listObjectives != null)
+                            {
+                                listObjectives.UpdateUI("Trash", dumpedAmount);
+                            }
+
+                            if (SoundManger.Instance != null)
+                            {
+                                SoundManger.Instance.PlaySound(SoundManger.SoundType.trash);
+                            }
+                            
+                        }
                         break;
                     
                     case "Door":
@@ -112,6 +166,8 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
         {
             Deselect();
         }
+        
+        ColorTrashIcon();
     }
 
     void SelectdObject(Transform transform) // seleccion del objeto y cambio de color 
@@ -129,6 +185,29 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
             previousColor = null;
         }
     }
+
+    void ColorTrashIcon ()
+    {
+        if (iconTrash != null)
+        {
+            if (trash >= limit)
+            {
+                iconTrash.color = (Time.time % 0.5f < 0.25) ? colorLimit : originalColorLimit;
+            }
+
+            else
+            {
+                iconTrash.color = originalColorLimit;
+            }
+        }
+    }
+    
+    
+    
+    
+    
+    
+    
 
     void OnGUI() // puntero, activacion y desactivacion del texto
     {
