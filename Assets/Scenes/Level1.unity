@@ -4905,17 +4905,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1274416906324526388, guid: d866075bfe5673d49a0ef8abc661ab25, type: 3}
+      propertyPath: m_Name
+      value: Click
+      objectReference: {fileID: 0}
     - target: {fileID: 1750382266365328459, guid: d866075bfe5673d49a0ef8abc661ab25, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 56.0209
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750382266365328459, guid: d866075bfe5673d49a0ef8abc661ab25, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 1750382266365328459, guid: d866075bfe5673d49a0ef8abc661ab25, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 105
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 1750382266365328459, guid: d866075bfe5673d49a0ef8abc661ab25, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -205
+      value: -150
       objectReference: {fileID: 0}
     - target: {fileID: 2480513858334660906, guid: d866075bfe5673d49a0ef8abc661ab25, type: 3}
       propertyPath: m_Pivot.x
