@@ -38,8 +38,9 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
             {
                 if (Input.GetMouseButton(0))
                 {
-                  
+                   
                     hit.collider.transform.GetComponent<ManchaInteract>().ActivarObjeto();
+                   
                 }
                 if (Input.GetMouseButtonUp(0))
                 {
@@ -56,6 +57,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                     case "Trash":
                         if (trash < limit)
                         {
+                            
                             trash++;
                             Debug.Log("trash");
 
@@ -75,10 +77,12 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                     
                     case "Dump": 
                         trash = 0; 
+                        SoundManger.Instance.PlaySound(SoundManger.SoundType.trash);
                         break;
                     
                     case "Door":
                         LevelChanger levelChanger = hit.collider.GetComponent<LevelChanger>();
+                        SoundManger.Instance.PlaySound(SoundManger.SoundType.door);
                         if (levelChanger != null)
                             levelChanger.ChangeLevel();
                         Deselect();

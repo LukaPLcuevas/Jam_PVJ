@@ -15,12 +15,15 @@ public class ManchaInteract : MonoBehaviour
 
     public void ActivarObjeto()
     {
+       
         if (!limpiando)
         {
             tenpo += Time.deltaTime;
+           
             
             if (tenpo >= dureza)
             {
+               
                 limpiando = true;
                 EjecutarAccion();
             }
@@ -29,8 +32,9 @@ public class ManchaInteract : MonoBehaviour
 
     public void EjecutarAccion()
     {
-       
+        SoundManger.Instance.PlaySound(SoundManger.SoundType.fregar);
         Destroy(gameObject);
+        SoundManger.Instance.PlaySound(SoundManger.SoundType.recojer);
         if (listObjectives != null) listObjectives.UpdateUI("Mancha");
     }
 
