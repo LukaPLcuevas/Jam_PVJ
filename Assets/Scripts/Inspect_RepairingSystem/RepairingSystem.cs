@@ -1,11 +1,15 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class RepairingSystem : MonoBehaviour
 {
     [SerializeField] bool isActive;
     [SerializeField] Camera cam;
     [SerializeField] Renderer targetRenderer;
+
+    [Header("UI")]
+    [SerializeField] TMP_Text progressText;
 
     [Header("Textures")]
     [SerializeField] Texture DamagedTexture;
@@ -18,7 +22,7 @@ public class RepairingSystem : MonoBehaviour
 
     [Header("Completion")]
     [SerializeField, Range(0f, 1f)] float requiredPercent = 0.8f;   // % mínimo para que cuente la tarea
-    [SerializeField, Range(0f, 1f)] float repairedLimit = 0.1f; // daño bajo este valor = píxel reparado
+    [SerializeField, Range(0f, 1f)] float repairedLimit = 0.1f;     // daño bajo este valor = píxel reparado
 
     public string missionKey = "Repairable";
     public bool counted;
@@ -34,13 +38,11 @@ public class RepairingSystem : MonoBehaviour
 
     // Calcula cuanto llevas reparado.
     public float RepairedPercent => damageData == null ? 0f : (float)repairedCount / damageData.Length;
-    
+
     // Calcula si está al mínimo para completar la tarea.
     public bool IsRepairedEnough => RepairedPercent >= requiredPercent;
 
     // ---------------------------- SHADER ----------------------------
-    // "readonly" asigna el valor una vez y no se puede modificar.
-    // "int" porque unity reconoce las propiedades el shader como un número.
     static readonly int DamagedId = Shader.PropertyToID("_DamagedTexture");
     static readonly int FixedId = Shader.PropertyToID("_FixedTexture");
     static readonly int MaskId = Shader.PropertyToID("_Mask");
@@ -50,6 +52,9 @@ public class RepairingSystem : MonoBehaviour
 
     void Start()
     {
+        // El texto de progreso empieza oculto.
+        if (progressText != null) progressText.gameObject.SetActive(false);
+
         if (cam == null)
         {
             cam = Camera.main;
@@ -80,7 +85,7 @@ public class RepairingSystem : MonoBehaviour
         for (int i = 0; i < maskPixels.Length; i++) maskPixels[i] = new Color32(0, 255, 0, 255);
         damageMask.SetPixels32(maskPixels);
         damageMask.Apply();
-        
+
         damageData = new float[resolution * resolution];
         for (int i = 0; i < damageData.Length; i++) damageData[i] = 1f;
         repairedCount = 0;
@@ -90,11 +95,20 @@ public class RepairingSystem : MonoBehaviour
         CreateRing();
     }
 
-    public void SetActive(bool value) => isActive = value;
+    // Prende o apaga la reparación y el texto de progreso.
+    public void SetActive(bool value)
+    {
+        isActive = value;
+        if (progressText != null) progressText.gameObject.SetActive(value);
+    }
 
     void Update()
     {
         if (!isActive) return;
+
+        // Texto de progreso
+        if (progressText != null)
+            progressText.text = $"Reparado: {RepairedPercent * 100f:0}% (mínimo {requiredPercent * 100f:0}%)";
 
         var mouse = Mouse.current;
         if (mouse == null || damageMask == null) return;
@@ -188,16 +202,10 @@ public class RepairingSystem : MonoBehaviour
         ringTexture.Apply();
     }
 
-    // Dibuja el radio del pincel y el porcentaje de avance en el juego.
+    // Dibuja solo el radio del pincel.
     void OnGUI()
     {
-        if (!isActive) return;
-
-        // Porcentaje de avance (siempre visible mientras se repara)
-        GUI.Label(new Rect(20, 20, 350, 30),
-            $"Reparado: {RepairedPercent * 100f:0}% (mínimo {requiredPercent * 100f:0}%)");
-
-        if (!hasHit || ringTexture == null) return;
+        if (!isActive || !hasHit || ringTexture == null) return;
 
         var mouse = Mouse.current;
         if (mouse == null) return;

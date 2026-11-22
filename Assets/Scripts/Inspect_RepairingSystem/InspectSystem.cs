@@ -4,28 +4,28 @@ using UnityEngine.InputSystem;
 
 public class InspectSystem : MonoBehaviour
 {
-    [Header("Camera Settings")] [SerializeField]
-    Camera cam;
-
+    [Header("Camera Settings")]
+    [SerializeField] Camera cam;
     [SerializeField] Transform inspectPivot;
     [SerializeField] float rotationSpeed = 0.3f;
     Key exitKey = Key.E;
 
-    [Header("Zoom")] [SerializeField] float startDistance = 1.2f;
+    [Header("Zoom")]
+    [SerializeField] float startDistance = 1.2f;
     [SerializeField] float zoomSpeed = 0.02f;
     [SerializeField] float minDistance = 0.5f;
     [SerializeField] float maxDistance = 2.5f;
     [SerializeField] float zoomSmoothing = 10f;
 
-    [Header("Script References")] [SerializeField]
-    CameraController cameraController;
-
+    [Header("Script References")]
+    [SerializeField] CameraController cameraController;
     [SerializeField] PlayerController playerController;
     [SerializeField] DetectObject detectObject;
     [SerializeField] MissionList missionList;
 
-    [Header("UI")] 
+    [Header("UI")]
     [SerializeField] TextMeshProUGUI progressText;
+    [SerializeField] TextMeshProUGUI exitText;
 
     Vector2 previousMousePosition;
     float targetDistance;
@@ -54,6 +54,10 @@ public class InspectSystem : MonoBehaviour
 
         playerRb = playerController.GetComponent<Rigidbody>();
 
+        // Los textos empiezan ocultos.
+        if (progressText != null) progressText.gameObject.SetActive(false);
+        if (exitText != null) exitText.gameObject.SetActive(false);
+
         // ---------------------------- TESTEO ----------------------------
         if (testItem != null) Inspect(testItem);
     }
@@ -69,6 +73,14 @@ public class InspectSystem : MonoBehaviour
             StopInspect();
             return;
         }
+
+        // Texto de progreso
+        if (progressText != null && currentRepair != null)
+            progressText.text = $"Reparado: {currentRepair.RepairedPercent * 100f:0}%";
+
+        // Aviso de salida: aparece al llegar al porcentaje mínimo
+        if (exitText != null && currentRepair != null)
+            exitText.gameObject.SetActive(currentRepair.IsRepairedEnough);
 
         HandleRotation(mouse);
         HandleZoom(mouse);
@@ -99,41 +111,46 @@ public class InspectSystem : MonoBehaviour
 
         currentRepair = item.GetComponentInChildren<RepairingSystem>();
         if (currentRepair != null) currentRepair.SetActive(true);
+
+        if (progressText != null) progressText.gameObject.SetActive(true);
     }
 
     void StopInspect()
     {
         if (!isInspecting) return;
-        
-        // Si hay algo que reparar y no se llegó al mínimo, no deja salir
+
+        // Si hay algo que reparar y no se llegó al mínimo, no deja salir.
         if (currentRepair != null && !currentRepair.IsRepairedEnough)
         {
             Debug.Log("Falta llegar al mínimo");
             return;
         }
 
- isInspecting = false;
+        isInspecting = false;
 
-    if (currentRepair != null)
-    {
-        currentRepair.SetActive(false);
-        currentRepair.FinishRepair();
+        if (progressText != null) progressText.gameObject.SetActive(false);
+        if (exitText != null) exitText.gameObject.SetActive(false);
 
-        if (!currentRepair.counted)
+        if (currentRepair != null)
         {
-            currentRepair.counted = true;
-            if (missionList != null) missionList.UpdateUI(currentRepair.missionKey);
+            currentRepair.SetActive(false);
+            currentRepair.FinishRepair();
+
+            if (!currentRepair.counted)
+            {
+                currentRepair.counted = true;
+                if (missionList != null) missionList.UpdateUI(currentRepair.missionKey);
+            }
         }
-    }
 
-    current.SetParent(originalParent, true);
-    current.position = originalPosition;
-    current.rotation = originalRotation;
+        current.SetParent(originalParent, true);
+        current.position = originalPosition;
+        current.rotation = originalRotation;
 
-    current = null;
-    currentRepair = null;
+        current = null;
+        currentRepair = null;
 
-    FreezePlayer(false);
+        FreezePlayer(false);
     }
 
     void FreezePlayer(bool freeze)
@@ -157,7 +174,7 @@ public class InspectSystem : MonoBehaviour
             playerRb.linearVelocity = Vector3.zero;
         }
 
-        // Mouse libre para reparar. Al salir vuelve a bloquearse
+        // Mouse libre para reparar. Al salir vuelve a bloquearse.
         Cursor.lockState = freeze ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = freeze;
     }

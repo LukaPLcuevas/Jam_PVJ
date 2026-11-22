@@ -22,7 +22,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
 
     void Start()
     {
-        mask = LayerMask.GetMask("Raycast Detect"); //deben estar en la layer Raycast Detect
+        mask = LayerMask.GetMask("Raycast Detect", "Repairable"); //deben estar en la layer Raycast Detect
         detectText.SetActive(false);
     }
 
@@ -32,7 +32,17 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
         if (Physics.Raycast(transform.position, transform.TransformDirection(Vector3.forward), out hit, distance, mask))
         {
             Deselect();
-            SelectdObject(hit.transform);
+            /*SelectdObject(hit.transform);*/
+
+            if (hit.collider.gameObject.layer != LayerMask.NameToLayer("Repairable"))
+            {
+                SelectdObject(hit.transform);
+            }
+            
+            else
+            {
+                previousColor = hit.transform.gameObject;
+            }
             
             if (hit.collider.tag == "Mancha")       // AUN NO ESTA INTEGRADO EN EL SWICH, PORQUE NO ENCUENTRO DONDE PROBARLO
             {
