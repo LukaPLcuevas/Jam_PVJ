@@ -7,21 +7,36 @@ public class RepairingSystem : MonoBehaviour
     [SerializeField] Camera cam;
     [SerializeField] Renderer targetRenderer;
 
-    [Header("Textures")] 
+    [Header("Textures")]
     [SerializeField] Texture DamagedTexture;
     [SerializeField] Texture FixedTexture;
 
-    [Header("Brush Settings")] [SerializeField]
-    int resolution = 256;
+    [Header("Brush Settings")]
+    [SerializeField] int resolution = 512;
     [SerializeField] private float screenBrushRadius = 40f;
     [SerializeField] int maxBrushRadius = 128;
-    
+
+    [Header("Completion")]
+    [SerializeField, Range(0f, 1f)] float requiredPercent = 0.8f;   // % mínimo para que cuente la tarea
+    [SerializeField, Range(0f, 1f)] float repairedLimit = 0.1f; // daño bajo este valor = píxel reparado
+
     public string missionKey = "Repairable";
     public bool counted;
-    
+
     int currentRadius = 32;
     Texture2D ringTexture;
     bool hasHit;
+
+    // ---------------------------- PROGRESO ----------------------------
+    float[] damageData;      // 1 = roto | 0 = reparado
+    Color32[] maskPixels;
+    int repairedCount;
+
+    // Calcula cuanto llevas reparado.
+    public float RepairedPercent => damageData == null ? 0f : (float)repairedCount / damageData.Length;
+    
+    // Calcula si está al mínimo para completar la tarea.
+    public bool IsRepairedEnough => RepairedPercent >= requiredPercent;
 
     // ---------------------------- SHADER ----------------------------
     // "readonly" asigna el valor una vez y no se puede modificar.
@@ -29,7 +44,7 @@ public class RepairingSystem : MonoBehaviour
     static readonly int DamagedId = Shader.PropertyToID("_DamagedTexture");
     static readonly int FixedId = Shader.PropertyToID("_FixedTexture");
     static readonly int MaskId = Shader.PropertyToID("_Mask");
-    
+
     Texture2D damageMask;
     Material mat;
 
@@ -60,11 +75,15 @@ public class RepairingSystem : MonoBehaviour
         damageMask.wrapMode = TextureWrapMode.Clamp;
         damageMask.filterMode = FilterMode.Bilinear;
 
-        var pixels = new Color32[resolution * resolution];
-        // 255 "g" = máscara visible. El objeto se debe ver roto.
-        for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(0, 255, 0, 255);
-        damageMask.SetPixels32(pixels);
+        // 255 "g" = máscara visible. El objeto se ve roto.
+        maskPixels = new Color32[resolution * resolution];
+        for (int i = 0; i < maskPixels.Length; i++) maskPixels[i] = new Color32(0, 255, 0, 255);
+        damageMask.SetPixels32(maskPixels);
         damageMask.Apply();
+        
+        damageData = new float[resolution * resolution];
+        for (int i = 0; i < damageData.Length; i++) damageData[i] = 1f;
+        repairedCount = 0;
 
         mat.SetTexture(MaskId, damageMask);
 
@@ -72,14 +91,14 @@ public class RepairingSystem : MonoBehaviour
     }
 
     public void SetActive(bool value) => isActive = value;
-    
+
     void Update()
     {
         if (!isActive) return;
 
         var mouse = Mouse.current;
         if (mouse == null || damageMask == null) return;
-        
+
         Vector2 mousePos = mouse.position.ReadValue();
         Ray ray = cam.ScreenPointToRay(mousePos);
         hasHit = Physics.Raycast(ray, out RaycastHit hit);
@@ -104,15 +123,17 @@ public class RepairingSystem : MonoBehaviour
                 }
             }
         }
-        
+
         if (!mouse.leftButton.isPressed) return;
         if (!hasHit) return;
-        
+
         // Punto golpeado => píxeles
         Vector2 uv = hit.textureCoord2;
         int cx = (int)(uv.x * damageMask.width);
         int cy = (int)(uv.y * damageMask.height);
-        
+
+        bool changed = false;
+
         for (int dx = -currentRadius; dx <= currentRadius; dx++)
         {
             for (int dy = -currentRadius; dy <= currentRadius; dy++)
@@ -125,14 +146,27 @@ public class RepairingSystem : MonoBehaviour
                 if (px < 0 || px >= damageMask.width || py < 0 || py >= damageMask.height) continue;
 
                 float repair = 1f - dist / currentRadius;
-                float oldDamage = damageMask.GetPixel(px, py).g;
+                int idx = py * damageMask.width + px;
+                float oldDamage = damageData[idx];
                 float damage = Mathf.Min(oldDamage, 1f - repair);
 
-                damageMask.SetPixel(px, py, new Color(0, damage, 0, 1));
+                if (damage < oldDamage)
+                {
+                    // Cuenta el píxel como reparado solo la primera vez que cruza el umbral.
+                    if (oldDamage > repairedLimit && damage <= repairedLimit) repairedCount++;
+
+                    damageData[idx] = damage;
+                    maskPixels[idx] = new Color32(0, (byte)(damage * 255f), 0, 255);
+                    changed = true;
+                }
             }
         }
 
-        damageMask.Apply();
+        if (changed)
+        {
+            damageMask.SetPixels32(maskPixels);
+            damageMask.Apply();
+        }
     }
 
     void CreateRing()
@@ -150,35 +184,44 @@ public class RepairingSystem : MonoBehaviour
                 ringTexture.SetPixel(x, y, isRing ? Color.white : new Color(0, 0, 0, 0));
             }
         }
-        
+
         ringTexture.Apply();
     }
-    
-    // Dibuja el radio del pincel en el juego.
+
+    // Dibuja el radio del pincel y el porcentaje de avance en el juego.
     void OnGUI()
     {
-        if (!isActive || !hasHit || ringTexture == null) return;
-        
-        Vector2 m = Mouse.current.position.ReadValue();
+        if (!isActive) return;
+
+        // Porcentaje de avance (siempre visible mientras se repara)
+        GUI.Label(new Rect(20, 20, 350, 30),
+            $"Reparado: {RepairedPercent * 100f:0}% (mínimo {requiredPercent * 100f:0}%)");
+
+        if (!hasHit || ringTexture == null) return;
+
+        var mouse = Mouse.current;
+        if (mouse == null) return;
+
+        Vector2 m = mouse.position.ReadValue();
         float diameter = screenBrushRadius * 2f;
-        
+
         GUI.DrawTexture(new Rect(m.x - screenBrushRadius, Screen.height - m.y - screenBrushRadius, diameter, diameter), ringTexture);
     }
 
     void OnDestroy()
     {
-        
-       
         if (mat != null) Destroy(mat);
         if (damageMask != null) Destroy(damageMask);
         if (ringTexture != null) Destroy(ringTexture);
     }
-    
+
+    // Completa visualmente lo que falte (se llama solo si se alcanzó el mínimo).
     public void FinishRepair()
     {
-        var pixels = new Color32[resolution * resolution];
-        for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(0, 0, 0, 255);
-        damageMask.SetPixels32(pixels);
+        if (damageMask == null) return;
+
+        for (int i = 0; i < maskPixels.Length; i++) maskPixels[i] = new Color32(0, 0, 0, 255);
+        damageMask.SetPixels32(maskPixels);
         damageMask.Apply();
     }
 }

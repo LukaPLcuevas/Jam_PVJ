@@ -1,26 +1,31 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class InspectSystem : MonoBehaviour
 {
-    [Header("Camera Settings")]
-    [SerializeField] Camera cam;
-    [SerializeField] Transform inspectPivot;   
+    [Header("Camera Settings")] [SerializeField]
+    Camera cam;
+
+    [SerializeField] Transform inspectPivot;
     [SerializeField] float rotationSpeed = 0.3f;
     Key exitKey = Key.E;
 
-    [Header("Zoom")]
-    [SerializeField] float startDistance = 1.2f;   
+    [Header("Zoom")] [SerializeField] float startDistance = 1.2f;
     [SerializeField] float zoomSpeed = 0.02f;
     [SerializeField] float minDistance = 0.5f;
     [SerializeField] float maxDistance = 2.5f;
     [SerializeField] float zoomSmoothing = 10f;
-    
-    [Header("Script References")]
-    [SerializeField] CameraController cameraController;
+
+    [Header("Script References")] [SerializeField]
+    CameraController cameraController;
+
     [SerializeField] PlayerController playerController;
     [SerializeField] DetectObject detectObject;
     [SerializeField] MissionList missionList;
+
+    [Header("UI")] 
+    [SerializeField] TextMeshProUGUI progressText;
 
     Vector2 previousMousePosition;
     float targetDistance;
@@ -99,31 +104,38 @@ public class InspectSystem : MonoBehaviour
     void StopInspect()
     {
         if (!isInspecting) return;
-
-        isInspecting = false;
-
-        if (currentRepair != null)
+        
+        // Si hay algo que reparar y no se llegó al mínimo, no deja salir
+        if (currentRepair != null && !currentRepair.IsRepairedEnough)
         {
-            currentRepair.SetActive(false);
-            currentRepair.FinishRepair();
-
-            if (!currentRepair.counted)
-            {
-                currentRepair.counted = true;
-                if (missionList != null) missionList.UpdateUI(currentRepair.missionKey);
-            }
+            Debug.Log("Falta llegar al mínimo");
+            return;
         }
 
-        current.SetParent(originalParent, true);
-        current.position = originalPosition;
-        current.rotation = originalRotation;
+ isInspecting = false;
 
-        current = null;
-        currentRepair = null;
-        
-        FreezePlayer(false);
+    if (currentRepair != null)
+    {
+        currentRepair.SetActive(false);
+        currentRepair.FinishRepair();
+
+        if (!currentRepair.counted)
+        {
+            currentRepair.counted = true;
+            if (missionList != null) missionList.UpdateUI(currentRepair.missionKey);
+        }
     }
-    
+
+    current.SetParent(originalParent, true);
+    current.position = originalPosition;
+    current.rotation = originalRotation;
+
+    current = null;
+    currentRepair = null;
+
+    FreezePlayer(false);
+    }
+
     void FreezePlayer(bool freeze)
     {
         cameraController.canLook = !freeze;
