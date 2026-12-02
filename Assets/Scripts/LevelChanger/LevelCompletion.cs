@@ -13,7 +13,7 @@ public class LevelCompletion : MonoBehaviour
     }
     void OnDisable()
     {
-        missionList.OnTaskComplete += LevelChecker;
+        missionList.OnTaskComplete -= LevelChecker;
     }
 
     void Start()
