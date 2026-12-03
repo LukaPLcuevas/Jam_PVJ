@@ -25,7 +25,7 @@ public class MainLevelManager : MonoBehaviour
     
     public void ChangedLevel(LevelNumber level)
     {
-        if (level == LevelNumber.Main) return; //para que no sobreescriba el nombre del nivel que se le puso al entrar
+        if (level == LevelNumber.MainLevel) return; //para que no sobreescriba el nombre del nivel que se le puso al entrar
         string levelName = level.ToString(); //convierte el enum del nivel al que vamos en string
 
         if (!doneLevels.Contains(levelName))

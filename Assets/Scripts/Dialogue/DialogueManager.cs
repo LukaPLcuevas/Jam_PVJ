@@ -8,7 +8,7 @@ using DG.Tweening;
 public enum Names
 {
     Yo,
-    Placehoder,
+    Placehloder,
     Placeholder2,
     Placeholder3,
     Placeholder4,
@@ -38,7 +38,8 @@ public class DialogueManager : MonoBehaviour
     [Header("Dialogues")] 
     [SerializeField] Dialogues dialogues;
     public List<DialogueWithEvent> actualDialogue = new List<DialogueWithEvent>();
-
+    //queue collection 
+    
     [Header("Inputs")] 
     [SerializeField] InputActionReference nextActionReference;
 

@@ -8,6 +8,7 @@ public class CameraController : MonoBehaviour
     
     [Header("Movement")]
     [SerializeField] private float mouseSensitivity = 20f;
+    private float clampRotation = 80f;
     private float xRotation;
     public bool canLook = true;
     
@@ -27,7 +28,7 @@ public class CameraController : MonoBehaviour
             float mouseY = lookInput.y * mouseSensitivity * Time.deltaTime;
                    
             xRotation -= mouseY; //se aplica el movimiento
-            xRotation = Mathf.Clamp(xRotation, -80f, 80f); //se limita el movimiento
+            xRotation = Mathf.Clamp(xRotation, -clampRotation, clampRotation); //se limita el movimiento
             transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f); //transforma el mov en rotacion
                    
             playerBody.Rotate(Vector3.up * mouseX); //rota el cuerpo del player con el mouse(en su eje y) asi puede avanzar hacia donde mire 
