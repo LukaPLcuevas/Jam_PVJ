@@ -806,7 +806,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &321556462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2135,7 +2135,7 @@ MonoBehaviour:
   cam: {fileID: 721408424}
   inspectPivot: {fileID: 1253263874}
   rotationSpeed: 0.3
-  startDistance: 0
+  startDistance: 1.2
   zoomSpeed: 0.02
   minDistance: 1
   maxDistance: 3
@@ -2147,7 +2147,6 @@ MonoBehaviour:
   progressText: {fileID: 1440867467}
   exitText: {fileID: 1859844864}
   isInspecting: 0
-  testItem: {fileID: 0}
 --- !u!114 &721408427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2181,7 +2180,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &780226899
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2681,7 +2680,7 @@ MonoBehaviour:
   DamagedTexture: {fileID: 2800000, guid: 73a256323410e534195e896f4a18f530, type: 3}
   FixedTexture: {fileID: 2800000, guid: 59d20c52a0709d04a9c8ea5046916d21, type: 3}
   resolution: 512
-  screenBrushRadius: 30
+  screenBrushRadius: 40
   maxBrushRadius: 128
   requiredPercent: 0.6
   repairedLimit: 0.8
@@ -4792,7 +4791,7 @@ MonoBehaviour:
   DamagedTexture: {fileID: 2800000, guid: 73a256323410e534195e896f4a18f530, type: 3}
   FixedTexture: {fileID: 2800000, guid: 59d20c52a0709d04a9c8ea5046916d21, type: 3}
   resolution: 512
-  screenBrushRadius: 30
+  screenBrushRadius: 40
   maxBrushRadius: 128
   requiredPercent: 0.6
   repairedLimit: 0.8
@@ -5993,7 +5992,7 @@ MonoBehaviour:
   DamagedTexture: {fileID: 2800000, guid: d92deb70c50cd6a4d9b28a0cac788912, type: 3}
   FixedTexture: {fileID: 2800000, guid: adb060d3b36b4c04ab88084b119735af, type: 3}
   resolution: 512
-  screenBrushRadius: 30
+  screenBrushRadius: 40
   maxBrushRadius: 128
   requiredPercent: 0.6
   repairedLimit: 0.8
@@ -6892,7 +6891,7 @@ MonoBehaviour:
   DamagedTexture: {fileID: 2800000, guid: d92deb70c50cd6a4d9b28a0cac788912, type: 3}
   FixedTexture: {fileID: 2800000, guid: adb060d3b36b4c04ab88084b119735af, type: 3}
   resolution: 512
-  screenBrushRadius: 30
+  screenBrushRadius: 40
   maxBrushRadius: 128
   requiredPercent: 0.6
   repairedLimit: 0.8

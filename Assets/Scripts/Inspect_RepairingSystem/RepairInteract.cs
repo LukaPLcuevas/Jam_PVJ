@@ -15,36 +15,19 @@ public class RepairInteract : MonoBehaviour
     void Update()
     {
         var mouse = Mouse.current;
+        
         if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
 
-        if (inspectSystem.isInspecting)
-        {
-            Debug.Log("isInspecting ya está en true");
-            return;
-        }
+        if (inspectSystem.isInspecting) return;
 
-        if (!Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, distance, repairMask))
-        {
-            Debug.Log("El rayo no golpea nada en la layer Repairable");
-            return;
-        }
+        if (!Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, distance, repairMask)) return;
 
         RepairingSystem repair = hit.collider.GetComponentInParent<RepairingSystem>();
-        if (repair == null)
-        {
-            Debug.Log($"golpeé {hit.collider.name} pero no tiene RepairingSystem");
-            return;
-        }
+        
+        if (repair == null) return;
 
-        // Ya reparado: no se vuelve a abrir.
-        if (repair.counted)
-        {
-            Debug.Log($"{repair.name} ya está reparado");
-            
-            return;
-        }
-
-        Debug.Log($"Entrando a {repair.name}");
+        if (repair.counted) return;
+        
         inspectSystem.Inspect(repair.transform);
     }
 }
