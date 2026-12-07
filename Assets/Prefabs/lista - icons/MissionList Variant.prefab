@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &179903919117990617
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: iconsColor.a
+      value: 0.5411765
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: iconsColor.b
+      value: 0.78113204
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: iconsColor.g
+      value: 0.7448903
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: iconsColor.r
+      value: 0.22844417
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[0].target
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[1].target
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[2].target
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[1].tagObjec
+      value: Mancha
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[2].tagObjec
+      value: Repairable
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[1].description
+      value: Limpiar Manchas
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[2].description
+      value: Reparar Objetos
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[0].donePercentage
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[1].donePercentage
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584141416790973948, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: objectives.Array.data[2].donePercentage
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.85604
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.69107
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.8444
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5391688904414096159, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8720919621002408259, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_Name
+      value: MissionList Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 8720919621002408259, guid: e99c7df2f48b6504383565c2e50df442, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e99c7df2f48b6504383565c2e50df442, type: 3}

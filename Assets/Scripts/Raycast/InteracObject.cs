@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Object : MonoBehaviour
+public class InteracObject : MonoBehaviour
 {
     public void ActivateObject() // lo debe tener los objetos interactuables
     {

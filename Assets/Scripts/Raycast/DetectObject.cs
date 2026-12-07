@@ -105,13 +105,12 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
 
                             ColorTrashIcon();
                             
-
-                           
-                            Object obj = hit.collider.GetComponent<Object>();
+                            InteracObject obj = hit.collider.GetComponent<InteracObject>();
                             if (obj != null)
                             {
                                 obj.ActivateObject();
                             }
+                            
 
                             Deselect();
                             
