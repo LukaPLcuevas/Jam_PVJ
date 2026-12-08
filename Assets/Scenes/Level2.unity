@@ -119,6 +119,21 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &5
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 3004533214638445877, guid: 310bbc9d8d9393c49b42a09f7ed0a319, type: 3}
+  m_PrefabInstance: {fileID: 1888612368}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.154, y: 0.090617, z: 0}
+  m_LocalScale: {x: 0.7808, y: 0.7808, z: 0.7808}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 754350831}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &22640094
 GameObject:
   m_ObjectHideFlags: 0
@@ -2277,11 +2292,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 77869ebfddd0f8047b4860ea9e5f241e, type: 3}
---- !u!4 &754350831 stripped
+--- !u!4 &754350831
 Transform:
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 3330559771550602255, guid: 310bbc9d8d9393c49b42a09f7ed0a319, type: 3}
   m_PrefabInstance: {fileID: 1888612368}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651459216}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -0.7092285, y: 0.38861346, z: 1.0429993}
+  m_LocalScale: {x: 1.8344, y: 1.8344, z: 1.8344}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5}
+  m_Father: {fileID: 1285781142}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &802729335
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6196,6 +6222,22 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4361218346547452734, guid: 6faf0af0322d8b343aa06ddbb550307e, type: 3}
   m_PrefabInstance: {fileID: 1648279447}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1651459216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 3330559771550602256, guid: 310bbc9d8d9393c49b42a09f7ed0a319, type: 3}
+  m_PrefabInstance: {fileID: 1888612368}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 754350831}
+  m_Layer: 0
+  m_Name: Axe_02
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!114 &1657107680 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2260706700856947128, guid: 9b71d15944c431442a82a07ccddc04d5, type: 3}
