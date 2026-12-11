@@ -26,6 +26,10 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     public Color colorLimitDump = Color.red;
     private Color  originalColorLimitDump;
     
+    //----------Tiempo entre colores deñ icono
+    public float timeA = 0.5f;
+    public float timeB = 0.25f;
+    
     
     
     
@@ -176,9 +180,12 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
 
     void SelectdObject(Transform transform) // seleccion del objeto y cambio de color 
     {
-        originalColor = transform.GetComponent<MeshRenderer>().material.color;
-        transform.GetComponent<MeshRenderer>().material.color = Color.lightBlue;
+        
+        MeshRenderer meshRenderer = transform.GetComponent<MeshRenderer>();
+        originalColor = meshRenderer.material.color;
+        meshRenderer.material.color = Color.lightBlue;
         previousColor = transform.gameObject;
+
     }
 
     void Deselect() //fuera del objeto y vuelve a su color original
@@ -196,7 +203,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
         {
             if (trash >= limit)
             {
-                iconTrash.color = (Time.time % 0.5f < 0.25) ? colorLimit : originalColorLimit;
+                iconTrash.color = (Time.time % timeA < timeB) ? colorLimit : originalColorLimit;
             }
 
             else
