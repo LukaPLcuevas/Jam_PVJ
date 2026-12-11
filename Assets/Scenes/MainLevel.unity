@@ -129,6 +129,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4955971626919778, guid: 31503e1a3ea2c3049b62e31c4c6c9397, type: 3}
   m_PrefabInstance: {fileID: 433241775}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &103502893
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1890823187}
+    m_Modifications:
+    - target: {fileID: 1401185997984238, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_Name
+      value: Tavern_interior_lamp (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.7335999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.7336
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.7335999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.976196
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.4034297
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 58.681633
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.80979615
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.58671135
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -71.848
+      objectReference: {fileID: 0}
+    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+--- !u!4 &103502894 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
+  m_PrefabInstance: {fileID: 103502893}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &109829167
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1124,75 +1198,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6198198800405151371, guid: d866075bfe5673d49a0ef8abc661ab25, type: 3}
   m_PrefabInstance: {fileID: 1021157504}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &333391994
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1890823187}
-    m_Modifications:
-    - target: {fileID: 1401185997984238, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_Name
-      value: Tavern_interior_lamp (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.7335999
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.7336
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.7335999
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -9.976196
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.4034297
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 58.681633
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.80979615
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.58671135
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -71.848
-      objectReference: {fileID: 0}
-    - target: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
 --- !u!1001 &333616061
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4212,11 +4217,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 82, z: 0}
---- !u!4 &1135278290 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4874344328632590, guid: 4751505b5c956c442b19187f1b69b3e8, type: 3}
-  m_PrefabInstance: {fileID: 333391994}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1143105070
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7045,9 +7045,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 883995810}
-  - {fileID: 1135278290}
   - {fileID: 1980649228}
   - {fileID: 660266474}
+  - {fileID: 103502894}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1894792252
@@ -7784,27 +7784,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4041425554424330, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.5108817
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 4041425554424330, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.4052202
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 4041425554424330, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.4050794
+      value: 1.8
       objectReference: {fileID: 0}
     - target: {fileID: 4041425554424330, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.77
+      value: -19.79
       objectReference: {fileID: 0}
     - target: {fileID: 4041425554424330, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.6726761
+      value: 2.08
       objectReference: {fileID: 0}
     - target: {fileID: 4041425554424330, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.377
+      value: -14.38
       objectReference: {fileID: 0}
     - target: {fileID: 4041425554424330, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       propertyPath: m_LocalRotation.w

@@ -19,11 +19,11 @@ EditorBuildSettings:
     guid: d5dfa701601a5a6459d8af1aed907d93
   - enabled: 1
     path: Assets/Scenes/Level3.unity
-    guid: f2561fcd8a86b3f4e80b8f402699092e
+    guid: 300478617d3cd04479b4631ecac24dc4
   - enabled: 1
     path: Assets/Scenes/Level4.unity
     guid: 51855a5c534e601459ee3559cf5fc611
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Defeat.unity
     guid: 3feed78bc4b8caf4a94208a98a52591a
   - enabled: 1
