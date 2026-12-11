@@ -3442,7 +3442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4638875789313258, guid: cecfc534c2fbbe44f9042b26f8ccb565, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.90831316
+      value: -1.132
       objectReference: {fileID: 0}
     - target: {fileID: 4638875789313258, guid: cecfc534c2fbbe44f9042b26f8ccb565, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5260,7 +5260,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4638875789313258, guid: cecfc534c2fbbe44f9042b26f8ccb565, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.90831316
+      value: -1.132
       objectReference: {fileID: 0}
     - target: {fileID: 4638875789313258, guid: cecfc534c2fbbe44f9042b26f8ccb565, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7603,6 +7603,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1660576024499988, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1630451498}
+    - targetCorrespondingSourceObject: {fileID: 1660576024499988, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1630451499}
   m_SourcePrefab: {fileID: 100100000, guid: 63c15379ba98d1349931cc354f5ae6d8, type: 3}
 --- !u!1 &1630451496 stripped
 GameObject:
@@ -7627,6 +7630,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelChanger
   levelNumber: 0
+--- !u!114 &1630451499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1630451496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 376b26bcaf9226943b2e8437c9bd3f3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelCompletion
+  missionList: {fileID: 1638967609}
+  tasksDone: 0
+  maxTasks: 0
 --- !u!114 &1638967609 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3729622641891157797, guid: 7ab9fdefadaa1924f941a6d6f56c1a5d, type: 3}
@@ -9017,7 +9035,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4605841650032176, guid: e3a77e5f5c5dbe248a84e83cf53aa7f1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.138313
+      value: -1.133
       objectReference: {fileID: 0}
     - target: {fileID: 4605841650032176, guid: e3a77e5f5c5dbe248a84e83cf53aa7f1, type: 3}
       propertyPath: m_LocalPosition.z
