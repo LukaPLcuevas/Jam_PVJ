@@ -26,9 +26,15 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     public Color colorLimitDump = Color.red;
     private Color  originalColorLimitDump;
     
-    //----------Tiempo entre colores deñ icono
+    //----------Tiempo entre colores del icono cuando llega al limite
     public float timeA = 0.5f;
     public float timeB = 0.25f;
+    
+    //----------Tiempo entre colores cuando recoges un objeto
+    public Color colorCollect = Color. lightBlue;
+    private float colorCollectTime = 0f;
+        
+        
     
     
     
@@ -100,6 +106,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                         {
                             
                             trash++;
+                            colorCollectTime = 0.5f;
                             Debug.Log($"Basura en inventario: {trash}/{limit}");
                             
                             if (trash >= limit && Dump != null)
@@ -108,6 +115,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
                             }
 
                             ColorTrashIcon();
+                            
                             
                             InteracObject obj = hit.collider.GetComponent<InteracObject>();
                             if (obj != null)
@@ -182,9 +190,11 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     {
         
         MeshRenderer meshRenderer = transform.GetComponent<MeshRenderer>();
+        if (!meshRenderer.material.HasProperty("_Color")) return;
         originalColor = meshRenderer.material.color;
         meshRenderer.material.color = Color.lightBlue;
         previousColor = transform.gameObject;
+        
 
     }
 
@@ -192,8 +202,15 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     {
         if(previousColor)
         {
-            previousColor.GetComponent<Renderer>().material.color = originalColor;
+            Renderer Render = previousColor.GetComponent<Renderer>();
+            if (Render.material.HasProperty("_Color"))
+            {
+                Render.material.color = originalColor;
+            }
+            
             previousColor = null;
+            //previousColor.GetComponent<Renderer>().material.color = originalColor;
+            //previousColor = null;
         }
     }
 
@@ -204,6 +221,11 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
             if (trash >= limit)
             {
                 iconTrash.color = (Time.time % timeA < timeB) ? colorLimit : originalColorLimit;
+            }
+            else if (colorCollectTime > 0f)
+            {
+                colorCollectTime -= Time.deltaTime;
+                iconTrash.color = colorCollect;
             }
 
             else
