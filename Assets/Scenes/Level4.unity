@@ -678,75 +678,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &328694089
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1494771445}
-    m_Modifications:
-    - target: {fileID: 100000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_Name
-      value: Food_bowler1
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.0430002
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.0430002
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2.043
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 5.6580353
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.4058951
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 3.7091217
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.019054541
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.96934164
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.0048146825
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.2449299
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -182.252
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 28.360992
-      objectReference: {fileID: 0}
-    - target: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
 --- !u!4 &341343189 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 3c1386a219b6bde46b88004b0c377998, type: 3}
@@ -2500,11 +2431,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e965607d197150b43a6dabdf25ed1ac5, type: 3}
---- !u!4 &796418028 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 400000, guid: 4cfba38374e2b2f439a0797df2af2b67, type: 3}
-  m_PrefabInstance: {fileID: 328694089}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &835516805
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3521,13 +3447,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   playerController: {fileID: 0}
   cameraController: {fileID: 0}
+  detectObject: {fileID: 0}
   isInteractionVisible: 0
   interactionCanvasGroup: {fileID: 663326894}
   nameText: {fileID: 944521861}
   interactionText: {fileID: 1310008102}
   characterIconUI: {fileID: 547880879}
+  gameUI: {fileID: 0}
   dialogues: {fileID: 778656591}
-  actualDialogue: []
   nextActionReference: {fileID: 7476244043514120974, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!4 &1159096102
 Transform:
@@ -4764,7 +4691,6 @@ Transform:
   - {fileID: 409455532}
   - {fileID: 1985782551}
   - {fileID: 345898231}
-  - {fileID: 796418028}
   - {fileID: 1905577302}
   - {fileID: 691304550}
   - {fileID: 1332046798}

@@ -1,0 +1,57 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class ExitGameWindow : MonoBehaviour
+{
+    [Header("Scripts")] 
+    [SerializeField] PlayerController playerController;
+    [SerializeField] CameraController cameraController;
+    
+    [Header("Canvas")] 
+    [SerializeField] bool isCanvasVisible;
+    [SerializeField] CanvasGroup exitCanvasGroup;
+    
+    [Header("Inputs")] 
+    [SerializeField] InputActionReference keyActionReference;
+    
+    private void OnEnable()
+    {
+        keyActionReference.action.started += OpenUI;
+    }
+
+    private void OnDisable()
+    {
+        keyActionReference.action.started -= OpenUI;
+    }
+
+    void OpenUI(InputAction.CallbackContext context)
+    {
+        isCanvasVisible = !isCanvasVisible;
+
+        if (isCanvasVisible)
+        {
+            SetCanvasVisible(true);
+            CanMove(false);
+            Cursor.lockState = CursorLockMode.Confined;
+        }
+        else
+        {
+            SetCanvasVisible(false);
+            CanMove(true);
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+    }
+    
+    public void SetCanvasVisible(bool visible)
+    {
+        exitCanvasGroup.alpha = visible ? 1f : 0f; 
+        exitCanvasGroup.interactable = visible; 
+        exitCanvasGroup.blocksRaycasts = visible; 
+    }
+
+    public void CanMove(bool canMove)
+    {
+        cameraController.canLook = canMove;
+        playerController.canMove = canMove;
+    }
+}

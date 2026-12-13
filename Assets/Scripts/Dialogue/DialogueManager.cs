@@ -47,8 +47,7 @@ public class DialogueManager : MonoBehaviour
 
     private void Awake()
     {
-        cameraController.canLook = false;
-        playerController.canMove = false;
+        CanMove(false);
     }
 
     private void OnEnable()
@@ -105,8 +104,7 @@ public class DialogueManager : MonoBehaviour
         gameUI.SetActive(true);
         detectObject.SetPointerActive(true);
         
-        cameraController.canLook = true;
-        playerController.canMove = true;
+        CanMove(true);
     }
 
     private void UpdateUI(DialogueWithEvent actualDialogue)
@@ -123,5 +121,11 @@ public class DialogueManager : MonoBehaviour
         interactionCanvasGroup.alpha = visible ? 1f : 0f; //el alfa es visible? si=1, no=0, para esconder el panel
         interactionCanvasGroup.interactable = visible; //que el panel sea interactuable
         interactionCanvasGroup.blocksRaycasts = visible; //que bloquee el raycast del fondo
+    }
+    
+    public void CanMove(bool canMove)
+    {
+        cameraController.canLook = canMove;
+        playerController.canMove = canMove;
     }
 }
