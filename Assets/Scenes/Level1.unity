@@ -2286,7 +2286,7 @@ PrefabInstance:
       objectReference: {fileID: 1638967609}
     - target: {fileID: 6325334032891685567, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: colorLimitDump.b
-      value: 0.7100413
+      value: 0.79842067
       objectReference: {fileID: 0}
     - target: {fileID: 6325334032891685567, guid: 540f3268f77b29f4fba1830edd82ae04, type: 3}
       propertyPath: colorLimitDump.g
@@ -6079,6 +6079,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: storage_bag
       objectReference: {fileID: 0}
+    - target: {fileID: 3360000863962179862, guid: 46f6089038a85fb44936d2084f11f942, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c787df8872815a9409da38ff612f94b8, type: 2}
     - target: {fileID: 5119552113359706281, guid: 46f6089038a85fb44936d2084f11f942, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.548
