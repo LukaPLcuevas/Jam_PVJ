@@ -2102,7 +2102,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4337532461819490, guid: e3d6d39d39579f347a50ef63dae12627, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.48561096
+      value: -0.308
       objectReference: {fileID: 0}
     - target: {fileID: 4337532461819490, guid: e3d6d39d39579f347a50ef63dae12627, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2141,7 +2141,7 @@ PrefabInstance:
       addedObject: {fileID: 660040449}
     - targetCorrespondingSourceObject: {fileID: 1844300478214414, guid: e3d6d39d39579f347a50ef63dae12627, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 660040448}
+      addedObject: {fileID: 660040452}
   m_SourcePrefab: {fileID: 100100000, guid: e3d6d39d39579f347a50ef63dae12627, type: 3}
 --- !u!4 &660040446 stripped
 Transform:
@@ -2153,31 +2153,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1844300478214414, guid: e3d6d39d39579f347a50ef63dae12627, type: 3}
   m_PrefabInstance: {fileID: 660040445}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &660040448
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 660040447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0d6d0f91aa3c9c14bab161e869e32bcf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectObject
-  distance: 1.5
-  trash: 0
-  limit: 5
-  pointer: {fileID: 0}
-  detectText: {fileID: 0}
-  iconTrash: {fileID: 0}
-  colorLimit: {r: 0.6784314, g: 0.8470589, b: 0.9019608, a: 1}
-  Dump: {fileID: 0}
-  colorLimitDump: {r: 1, g: 0, b: 0, a: 1}
-  timeA: 0.5
-  timeB: 0.25
-  colorCollect: {r: 0.6784314, g: 0.8470589, b: 0.9019608, a: 1}
-  listObjectives: {fileID: 0}
 --- !u!65 &660040449
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2199,6 +2174,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3152008, y: 0.042599678, z: 0.08290118}
   m_Center: {x: -0.08944702, y: 0.021299839, z: 0.0000019967556}
+--- !u!114 &660040452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660040447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 295a9c3e6c64c2b499c18106c7a7e6e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteracObject
 --- !u!1 &663326890
 GameObject:
   m_ObjectHideFlags: 0
@@ -3940,7 +3927,7 @@ PrefabInstance:
       addedObject: {fileID: 1235364127}
     - targetCorrespondingSourceObject: {fileID: 1479093409609226, guid: 2de94728c9689364d8cb8f0d515319c9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1235364126}
+      addedObject: {fileID: 1235364130}
   m_SourcePrefab: {fileID: 100100000, guid: 2de94728c9689364d8cb8f0d515319c9, type: 3}
 --- !u!4 &1235364124 stripped
 Transform:
@@ -3952,31 +3939,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1479093409609226, guid: 2de94728c9689364d8cb8f0d515319c9, type: 3}
   m_PrefabInstance: {fileID: 1235364123}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1235364126
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1235364125}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0d6d0f91aa3c9c14bab161e869e32bcf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectObject
-  distance: 1.5
-  trash: 0
-  limit: 5
-  pointer: {fileID: 0}
-  detectText: {fileID: 0}
-  iconTrash: {fileID: 0}
-  colorLimit: {r: 0.6784314, g: 0.8470589, b: 0.9019608, a: 1}
-  Dump: {fileID: 0}
-  colorLimitDump: {r: 1, g: 0, b: 0, a: 1}
-  timeA: 0.5
-  timeB: 0.25
-  colorCollect: {r: 0.6784314, g: 0.8470589, b: 0.9019608, a: 1}
-  listObjectives: {fileID: 0}
 --- !u!65 &1235364127
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3998,6 +3960,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.31576538, y: 0.12012577, z: 0.42654675}
   m_Center: {x: 0, y: 0.060062885, z: 0.000000029802322}
+--- !u!114 &1235364130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235364125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 295a9c3e6c64c2b499c18106c7a7e6e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteracObject
 --- !u!4 &1240844587 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3446814827459441799, guid: a28a75493401eee4ba2d41739b839073, type: 3}
@@ -5830,7 +5804,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2e4b36ec86fe8540904f13dbbc32691, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManger
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 557787094}
   clickSound: {fileID: 8300000, guid: cc4764727de1e2b49ad79bfabda11d6b, type: 3}
   paso1: {fileID: 0}
   paso2: {fileID: 0}
