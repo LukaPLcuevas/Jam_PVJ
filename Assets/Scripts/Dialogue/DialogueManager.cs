@@ -8,7 +8,7 @@ using DG.Tweening;
 public enum Names
 {
     Yo,
-    Placehloder,
+    Pablo,
     Placeholder2,
     Placeholder3,
     Placeholder4,
@@ -27,6 +27,7 @@ public class DialogueManager : MonoBehaviour
     [Header("Scripts")] 
     [SerializeField] PlayerController playerController;
     [SerializeField] CameraController cameraController;
+    [SerializeField] DetectObject detectObject;
     
     [Header("Canvas")] 
     [SerializeField] bool isInteractionVisible;
@@ -34,11 +35,11 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI nameText;
     [SerializeField] TextMeshProUGUI interactionText;
     public Image characterIconUI;
+    [SerializeField] GameObject gameUI;
     
     [Header("Dialogues")] 
     [SerializeField] Dialogues dialogues;
-    public List<DialogueWithEvent> actualDialogue = new List<DialogueWithEvent>();
-    //queue collection 
+    public Queue<DialogueWithEvent> dialogueQueue = new Queue<DialogueWithEvent>();
     
     [Header("Inputs")] 
     [SerializeField] InputActionReference nextActionReference;
@@ -69,24 +70,27 @@ public class DialogueManager : MonoBehaviour
     {
         if (isInteractionVisible) return;
         isInteractionVisible = true;
-        actualDialogue.Clear();
-        actualDialogue.AddRange(dialogueWithEvent); //se los agregamos 
-
-        UpdateUI();
-
-        interactionCanvasGroup.alpha = 1f; //lo ponemos visible
-        interactionCanvasGroup.interactable = true; //y que sea intreactuable el panel
-        interactionCanvasGroup.blocksRaycasts = true; //pero no el fondo
+        gameUI.SetActive(false);
+        detectObject.SetPointerActive(false);
+        
+        dialogueQueue.Clear();
+        foreach (DialogueWithEvent dialogue in dialogueWithEvent)
+        {
+            dialogueQueue.Enqueue(dialogue); //se los agregamos
+        }
+        
+        UpdateUI(dialogueQueue.Peek());
+        SetCanvasVisible(true);
     }
 
     void NextTextInteraction(InputAction.CallbackContext context)
     {
-        if (actualDialogue.Count == 0) return;
-        actualDialogue.RemoveAt(0);//ahora el siguiente dialogo es el 0
+        if (dialogueQueue.Count == 0) return;
+        dialogueQueue.Dequeue();//ahora el siguiente dialogo es el 0
 
-        if (actualDialogue.Count > 0)
+        if (dialogueQueue.Count > 0)
         {
-            UpdateUI();//y actualizamos la ui
+            UpdateUI(dialogueQueue.Peek());//y actualizamos la ui
         }
         else
         {
@@ -97,20 +101,27 @@ public class DialogueManager : MonoBehaviour
     public void HideInteraction()
     {
         isInteractionVisible = false;
-        interactionCanvasGroup.alpha = 0f; //escondemos el panel
-        interactionCanvasGroup.interactable = false; //y que no sea interactuable
-        interactionCanvasGroup.blocksRaycasts = false; //pero ahora si podemos interactuar con el fondo
+        SetCanvasVisible(false);
+        gameUI.SetActive(true);
+        detectObject.SetPointerActive(true);
         
         cameraController.canLook = true;
         playerController.canMove = true;
     }
 
-    private void UpdateUI()
+    private void UpdateUI(DialogueWithEvent actualDialogue)
     {
-        interactionText.text = actualDialogue[0].dialogue;
-        nameText.text = actualDialogue[0].names.ToString();
-        characterIconUI.sprite = actualDialogue[0].characterIcon;
+        interactionText.text = actualDialogue.dialogue;
+        nameText.text = actualDialogue.names.ToString();
+        characterIconUI.sprite = actualDialogue.characterIcon;
         characterIconUI.rectTransform.DOShakePosition(0.2f, new Vector3(12f, 3f, 0f), 18, 45, false, true);
 
+    }
+    
+    public void SetCanvasVisible(bool visible)
+    {
+        interactionCanvasGroup.alpha = visible ? 1f : 0f; //el alfa es visible? si=1, no=0, para esconder el panel
+        interactionCanvasGroup.interactable = visible; //que el panel sea interactuable
+        interactionCanvasGroup.blocksRaycasts = visible; //que bloquee el raycast del fondo
     }
 }

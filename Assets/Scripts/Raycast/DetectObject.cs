@@ -14,6 +14,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     public Texture2D pointer; // imagen del puntero
     public GameObject detectText;
     private Color originalColor;
+    public bool showPointer;
     
     //--------------------------- parpadeo icono
     public Image iconTrash;
@@ -244,27 +245,21 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
 
     void OnGUI() // puntero, activacion y desactivacion del texto
     {
-        /*Rect rect = new Rect(Screen.width / 2, Screen.height / 2, pointer.width, pointer.height);
-        GUI.DrawTexture(rect, pointer);
-        if (previousColor)
+        if (showPointer)
         {
-            detectText.SetActive(true);
+            Rect rect = new Rect(
+                (Screen.width - pointer.width) / 2f,
+                (Screen.height - pointer.height) / 2f,
+                pointer.width,
+                pointer.height
+            );
+            GUI.DrawTexture(rect, pointer);
         }
-
-        else
-        {
-            detectText.SetActive(false);
-        }*/
-        
-        Rect rect = new Rect(
-            (Screen.width - pointer.width) / 2f,
-            (Screen.height - pointer.height) / 2f,
-            pointer.width,
-            pointer.height
-        );
-        GUI.DrawTexture(rect, pointer);
 
         detectText.SetActive(previousColor != null);
     }
-    
+    public void SetPointerActive(bool active)
+    {
+        showPointer = active;
+    }
 }
