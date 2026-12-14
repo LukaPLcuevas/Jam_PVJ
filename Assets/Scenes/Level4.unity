@@ -2814,6 +2814,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1267754619657968420, guid: b24eb632c5fb8704ab50c42e705c3b83, type: 3}
+      propertyPath: detectObject
+      value: 
+      objectReference: {fileID: 1930418797}
+    - target: {fileID: 1267754619657968420, guid: b24eb632c5fb8704ab50c42e705c3b83, type: 3}
       propertyPath: cameraController
       value: 
       objectReference: {fileID: 1930418798}

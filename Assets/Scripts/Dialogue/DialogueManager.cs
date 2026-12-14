@@ -30,7 +30,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] DetectObject detectObject;
     
     [Header("Canvas")] 
-    [SerializeField] bool isInteractionVisible;
+    [SerializeField] public bool isInteractionVisible;
     [SerializeField] CanvasGroup interactionCanvasGroup;
     [SerializeField] TextMeshProUGUI nameText;
     [SerializeField] TextMeshProUGUI interactionText;

@@ -6,6 +6,7 @@ public class ExitGameWindow : MonoBehaviour
     [Header("Scripts")] 
     [SerializeField] PlayerController playerController;
     [SerializeField] CameraController cameraController;
+    [SerializeField] DetectObject detectObject;
     
     [Header("Canvas")] 
     [SerializeField] bool isCanvasVisible;
@@ -33,12 +34,14 @@ public class ExitGameWindow : MonoBehaviour
             SetCanvasVisible(true);
             CanMove(false);
             Cursor.lockState = CursorLockMode.Confined;
+            detectObject.SetPointerActive(false);
         }
         else
         {
             SetCanvasVisible(false);
             CanMove(true);
             Cursor.lockState = CursorLockMode.Locked;
+            detectObject.SetPointerActive(true);
         }
     }
     
