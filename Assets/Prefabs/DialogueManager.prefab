@@ -338,7 +338,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -566, y: 160}
+  m_AnchoredPosition: {x: -554, y: 160}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8950596393050519375
@@ -435,7 +435,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -301.5856, w: 0}
+  m_margin: {x: 0, y: 0, z: -265.22852, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -590,11 +590,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
   playerController: {fileID: 0}
   cameraController: {fileID: 0}
+  detectObject: {fileID: 0}
+  exitGameWindow: {fileID: 0}
   isInteractionVisible: 0
   interactionCanvasGroup: {fileID: 2851981596133726450}
   nameText: {fileID: 3805469454952244885}
   interactionText: {fileID: 3693907605580458181}
   characterIconUI: {fileID: 7207782313266940742}
+  gameUI: {fileID: 0}
   dialogues: {fileID: 0}
   nextActionReference: {fileID: 7476244043514120974, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1 &8333217787012254110

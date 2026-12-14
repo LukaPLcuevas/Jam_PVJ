@@ -7,9 +7,10 @@ public class ExitGameWindow : MonoBehaviour
     [SerializeField] PlayerController playerController;
     [SerializeField] CameraController cameraController;
     [SerializeField] DetectObject detectObject;
+    [SerializeField] DialogueManager dialogueManager;
     
     [Header("Canvas")] 
-    [SerializeField] bool isCanvasVisible;
+    [SerializeField] public bool isCanvasVisible;
     [SerializeField] CanvasGroup exitCanvasGroup;
     
     [Header("Inputs")] 
@@ -39,9 +40,18 @@ public class ExitGameWindow : MonoBehaviour
         else
         {
             SetCanvasVisible(false);
-            CanMove(true);
-            Cursor.lockState = CursorLockMode.Locked;
-            detectObject.SetPointerActive(true);
+            if (dialogueManager != null && dialogueManager.isInteractionVisible)
+            {
+                CanMove(false);
+                Cursor.lockState = CursorLockMode.Locked;
+                detectObject.SetPointerActive(false);
+            }
+            else
+            {
+                CanMove(true);
+                Cursor.lockState = CursorLockMode.Locked;
+                detectObject.SetPointerActive(true);
+            }
         }
     }
     

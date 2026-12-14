@@ -28,6 +28,7 @@ public class DialogueManager : MonoBehaviour
     [SerializeField] PlayerController playerController;
     [SerializeField] CameraController cameraController;
     [SerializeField] DetectObject detectObject;
+    [SerializeField] ExitGameWindow exitGameWindow;
     
     [Header("Canvas")] 
     [SerializeField] public bool isInteractionVisible;
@@ -62,7 +63,14 @@ public class DialogueManager : MonoBehaviour
 
     private void Start()
     {
-        ShowTextInteraction(dialogues.dialogueList);
+        if (dialogues != null && dialogues.dialogueList.Count > 0)
+        {
+            ShowTextInteraction(dialogues.dialogueList);
+        }
+        else
+        {
+            CanMove(true);
+        }
     }
 
     public void ShowTextInteraction(List<DialogueWithEvent> dialogueWithEvent) //recibe una lista de strings con dialogos
@@ -84,7 +92,7 @@ public class DialogueManager : MonoBehaviour
 
     void NextTextInteraction(InputAction.CallbackContext context)
     {
-        if (dialogueQueue.Count == 0) return;
+        if (dialogueQueue.Count == 0 || exitGameWindow.isCanvasVisible) return;
         dialogueQueue.Dequeue();//ahora el siguiente dialogo es el 0
 
         if (dialogueQueue.Count > 0)

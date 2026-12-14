@@ -184,6 +184,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 495243833}
     - target: {fileID: 7652397920426313913, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: exitGameWindow
+      value: 
+      objectReference: {fileID: 550969021}
+    - target: {fileID: 7652397920426313913, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
       propertyPath: cameraController
       value: 
       objectReference: {fileID: 495243834}
@@ -196,6 +200,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+--- !u!114 &10042819 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7652397920426313913, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+  m_PrefabInstance: {fileID: 10042818}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9572eadf2a54af4eaa53898d56b677d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
 --- !u!1 &22640094
 GameObject:
   m_ObjectHideFlags: 0
@@ -1801,6 +1816,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 495243833}
     - target: {fileID: 1267754619657968420, guid: b24eb632c5fb8704ab50c42e705c3b83, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 10042819}
+    - target: {fileID: 1267754619657968420, guid: b24eb632c5fb8704ab50c42e705c3b83, type: 3}
       propertyPath: cameraController
       value: 
       objectReference: {fileID: 495243834}
@@ -1905,6 +1924,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b24eb632c5fb8704ab50c42e705c3b83, type: 3}
+--- !u!114 &550969021 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1267754619657968420, guid: b24eb632c5fb8704ab50c42e705c3b83, type: 3}
+  m_PrefabInstance: {fileID: 550969020}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab423e65e352ab04fb7d923c83471f55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitGameWindow
 --- !u!1001 &563264191
 PrefabInstance:
   m_ObjectHideFlags: 0
