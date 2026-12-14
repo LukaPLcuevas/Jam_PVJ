@@ -6,6 +6,8 @@ public class MainLevelManager : MonoBehaviour
     public static MainLevelManager Instance { get; private set; }
     public List<string> doneLevels = new List<string>(); //lista "negra" donde se guardan los niveles ya visitados
     
+    public int maxLevels;
+    
     public string idActualSpawn = "";
 
     public int completeLevels = 0; 

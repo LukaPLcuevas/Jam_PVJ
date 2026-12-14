@@ -71,7 +71,7 @@ public class PlayerController : MonoBehaviour
 
     void JumpInputStarted(InputAction.CallbackContext context)
     {
-        if (isGrounded)
+        if (isGrounded && canMove)
         {
             velocity.y = jumpSpeed;
             isJumping = true;

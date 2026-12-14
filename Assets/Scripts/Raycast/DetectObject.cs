@@ -60,8 +60,6 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
         {
             originalColorLimit = iconTrash.color;
         }
-        
-        
     }
 
     void Update()

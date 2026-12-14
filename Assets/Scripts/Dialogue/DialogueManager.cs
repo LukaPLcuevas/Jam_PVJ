@@ -113,7 +113,6 @@ public class DialogueManager : MonoBehaviour
         nameText.text = actualDialogue.names.ToString();
         characterIconUI.sprite = actualDialogue.characterIcon;
         characterIconUI.rectTransform.DOShakePosition(0.2f, new Vector3(12f, 3f, 0f), 18, 45, false, true);
-
     }
     
     public void SetCanvasVisible(bool visible)
