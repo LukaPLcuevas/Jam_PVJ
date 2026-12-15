@@ -10,7 +10,7 @@ public enum Names
     Yo,
     Pablo,
     Placeholder2,
-    Placeholder3,
+    Joaquin,
     Placeholder4,
 }
 

@@ -55,13 +55,13 @@ MonoBehaviour:
   active: 1
   lift:
     m_OverrideState: 1
-    m_Value: {x: 0.5361268, y: 0.7267792, z: 1, w: 0}
+    m_Value: {x: 0.69562614, y: 0.88069206, z: 1, w: -0.038726844}
   gamma:
     m_OverrideState: 1
-    m_Value: {x: 0.6967785, y: 1, z: 0.93597054, w: 0}
+    m_Value: {x: 0.5951938, y: 0.9003259, z: 1, w: 0.32594427}
   gain:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.4393936, z: 0.013306022, w: 0}
+    m_Value: {x: 0.05254042, y: 0.74600345, z: 1, w: 0.33012947}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -101,14 +101,14 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 4
   scatter:
-    m_OverrideState: 0
-    m_Value: 0.7
+    m_OverrideState: 1
+    m_Value: 0.419
   clamp:
     m_OverrideState: 0
     m_Value: 65472
   tint:
-    m_OverrideState: 0
-    m_Value: {r: 1, g: 1, b: 1, a: 1}
+    m_OverrideState: 1
+    m_Value: {r: 0.45882356, g: 0.95683485, b: 1, a: 1}
   highQualityFiltering:
     m_OverrideState: 0
     m_Value: 0

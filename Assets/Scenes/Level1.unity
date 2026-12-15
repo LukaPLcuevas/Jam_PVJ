@@ -5620,6 +5620,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueManager
       objectReference: {fileID: 0}
+    - target: {fileID: 7036737422047237844, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7444065841233249899, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.42678
