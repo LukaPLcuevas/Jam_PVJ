@@ -15,6 +15,7 @@ public class SoundManger : MonoBehaviour
         trash,
         fregar,
         door,
+        croak,
     }
     public static SoundManger Instance { get; private set; }
     
@@ -28,6 +29,7 @@ public class SoundManger : MonoBehaviour
     [FormerlySerializedAs("basura")] public AudioClip trash;
     public AudioClip fregar;
     public AudioClip door;
+    public AudioClip croak;
     
     
     public AudioClip musicMenu;
@@ -97,6 +99,10 @@ public class SoundManger : MonoBehaviour
             case SoundType.door:
             {
                 return door;
+            }
+            case SoundType.croak:
+            {
+                return croak;
             }
             default:
                 return null;

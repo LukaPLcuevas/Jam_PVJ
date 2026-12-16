@@ -1,2 +1,22 @@
 fileFormatVersion: 2
 guid: b2e4b36ec86fe8540904f13dbbc32691
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - audioSource: {instanceID: 0}
+  - clickSound: {instanceID: 0}
+  - paso1: {instanceID: 0}
+  - paso2: {instanceID: 0}
+  - clear: {instanceID: 0}
+  - recojer: {instanceID: 0}
+  - trash: {fileID: 8300000, guid: e358a5fb3be26c54d9055ff1fb078986, type: 3}
+  - fregar: {instanceID: 0}
+  - door: {instanceID: 0}
+  - musicMenu: {instanceID: 0}
+  - musicLevel: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
