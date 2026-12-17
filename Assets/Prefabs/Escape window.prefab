@@ -117,6 +117,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExitGameWindow
   playerController: {fileID: 0}
   cameraController: {fileID: 0}
+  detectObject: {fileID: 0}
+  dialogueManager: {fileID: 0}
   isCanvasVisible: 0
   exitCanvasGroup: {fileID: 4530612721190642063}
   keyActionReference: {fileID: 1101560801300837869, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -413,7 +415,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5086088159816886556, guid: 6e765500313a9ce4eb97188b85709d61, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6e765500313a9ce4eb97188b85709d61, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
