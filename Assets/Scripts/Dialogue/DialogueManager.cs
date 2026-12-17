@@ -12,6 +12,7 @@ public enum Names
     Placeholder2,
     Joaquin,
     Placeholder4,
+    Kass,
 }
 
 [System.Serializable]

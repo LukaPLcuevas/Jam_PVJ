@@ -2242,15 +2242,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dialogues
   dialogueList:
-  - characterIcon: {fileID: -8879106339086455285, guid: 81a38c8e781ee52428dff36f303dc21f, type: 3}
-    names: 1
-    dialogue: Hola como estamos
-  - characterIcon: {fileID: 2973141550699517758, guid: 2c567f17609bc3045b5bf25b20c83fb1, type: 3}
+  - characterIcon: {fileID: 21300000, guid: c6f4d6bae7038204ba02f40503eae245, type: 3}
+    names: 5
+    dialogue: Hola, Eres el limpiador
+  - characterIcon: {fileID: 21300000, guid: dd63de1676bf6d94988ba74238449cfb, type: 3}
     names: 0
-    dialogue: "Bien y t\xFA?"
-  - characterIcon: {fileID: -8879106339086455285, guid: 81a38c8e781ee52428dff36f303dc21f, type: 3}
-    names: 1
-    dialogue: Bien, gracias
+    dialogue: Asi es.
+  - characterIcon: {fileID: 21300000, guid: c6f4d6bae7038204ba02f40503eae245, type: 3}
+    names: 5
+    dialogue: Gracias por venir, y disculpa de antemanos
+  - characterIcon: {fileID: 21300000, guid: dd63de1676bf6d94988ba74238449cfb, type: 3}
+    names: 5
+    dialogue: "Mis ni\xF1os dejan todo ancas arriva."
 --- !u!4 &778656592
 Transform:
   m_ObjectHideFlags: 0
@@ -4033,6 +4036,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1290044279795530751, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: bade1192fafe3ed4bb31accd2128b5e0, type: 3}
     - target: {fileID: 7036737422047237844, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
       propertyPath: m_Name
       value: DialogueManager
