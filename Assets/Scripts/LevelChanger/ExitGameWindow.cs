@@ -65,6 +65,6 @@ public class ExitGameWindow : MonoBehaviour
     public void CanMove(bool canMove)
     {
         cameraController.canLook = canMove;
-        playerController.canMove = canMove;
+        playerController.SetCanMove(canMove);
     }
 }

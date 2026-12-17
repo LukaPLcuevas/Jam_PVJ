@@ -55,12 +55,16 @@ public class PlayerController : MonoBehaviour
 
     void HorizontalMovement(Vector2 direction)
     {
-        if (canMove)
+        if (!canMove)
         {
-            Vector3 moveDirection = (transform.right * direction.x + transform.forward * direction.y);
-            velocity.x = moveDirection.x * speed; //guarda cuanto debemos movernos segun el input (a,d)
-            velocity.z = moveDirection.z * speed; // (w,s)  
+            velocity.x = 0f;
+            velocity.z = 0f;
+            return;
         }
+        
+        Vector3 moveDirection = (transform.right * direction.x + transform.forward * direction.y);
+        velocity.x = moveDirection.x * speed; //guarda cuanto debemos movernos segun el input (a,d)
+        velocity.z = moveDirection.z * speed; // (w,s)
     }
 
     void HorizontalMovementCancelled(InputAction.CallbackContext context) //solo se activa cuando el jugador suelta el input
@@ -112,5 +116,22 @@ public class PlayerController : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireCube(RigidBody.position + groundCheckOffset, groundCheckSize);
+    }
+    
+    public void SetCanMove(bool state)
+    {
+        canMove = state;
+        
+        if (!canMove)
+        {
+            inputDirection = Vector2.zero;
+            velocity.x = 0f;
+            velocity.z = 0f;
+            
+            Vector3 v = rigidBody.linearVelocity;
+            v.x = 0f;
+            v.z = 0f;
+            rigidBody.linearVelocity = v;
+        }
     }
 }
