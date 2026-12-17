@@ -196,6 +196,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 550969021}
     - target: {fileID: 7652397920426313913, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: characterIconUI
+      value: 
+      objectReference: {fileID: 10042820}
+    - target: {fileID: 7652397920426313913, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
       propertyPath: cameraController
       value: 
       objectReference: {fileID: 495243834}
@@ -227,6 +231,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9572eadf2a54af4eaa53898d56b677d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
+--- !u!114 &10042820 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5812384323530614803, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+  m_PrefabInstance: {fileID: 10042818}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &22640094
 GameObject:
   m_ObjectHideFlags: 0
@@ -7905,17 +7920,17 @@ MonoBehaviour:
     dialogue: "Que grandes musculos tengo muak... muak\u2026"
   - characterIcon: {fileID: 21300000, guid: 5c215b0bb1d337b49a1e4cbeac9390ad, type: 3}
     names: 0
-    dialogue: Hola?
+    dialogue: "...\xBFHola?"
   - characterIcon: {fileID: 21300000, guid: fd29f63134415e64d985a536c8ce0e11, type: 3}
     names: 2
-    dialogue: "Disculpame, no te vi, estaba apreciando la belleza de mis m\xFAsculos"
+    dialogue: "Disc\xFAlpame, no te vi, estaba apreciando la belleza de mis m\xFAsculos."
   - characterIcon: {fileID: 21300000, guid: fd29f63134415e64d985a536c8ce0e11, type: 3}
     names: 2
-    dialogue: Eres el nuevo encargado de limpieza, llegas en el mejor momento
+    dialogue: "\xBFEres el nuevo encargado de limpieza? llegas en el mejor momento"
   - characterIcon: {fileID: 21300000, guid: fd29f63134415e64d985a536c8ce0e11, type: 3}
     names: 2
-    dialogue: "Mi casa esta un poco desordenada, y me ayudarias mucho en dejarla
-      m\xE1s limpia\r\n"
+    dialogue: "Mi casa est\xE1 un poco desordenada, y me ayudar\xEDas mucho en dejarla
+      m\xE1s limpia"
   - characterIcon: {fileID: 21300000, guid: 5c215b0bb1d337b49a1e4cbeac9390ad, type: 3}
     names: 0
     dialogue: "No te preocupes, te dejar\xE9 la casa impecable para ti y tus m\xFAsculos\u2026"

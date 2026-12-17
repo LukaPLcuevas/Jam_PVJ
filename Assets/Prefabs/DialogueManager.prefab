@@ -671,7 +671,7 @@ MonoBehaviour:
   interactionCanvasGroup: {fileID: 2851981596133726450}
   nameText: {fileID: 3805469454952244885}
   interactionText: {fileID: 3693907605580458181}
-  characterIconUI: {fileID: 0}
+  characterIconUI: {fileID: 5812384323530614803}
   gameUI: {fileID: 0}
   dialogues: {fileID: 0}
   nextActionReference: {fileID: 7476244043514120974, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -5686,6 +5686,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1215798235}
     - target: {fileID: 7652397920426313913, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: characterIconUI
+      value: 
+      objectReference: {fileID: 5265723106976306648}
+    - target: {fileID: 7652397920426313913, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
       propertyPath: cameraController
       value: 
       objectReference: {fileID: 721408421}
@@ -5717,6 +5721,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9572eadf2a54af4eaa53898d56b677d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
+--- !u!114 &5265723106976306648 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5812384323530614803, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+  m_PrefabInstance: {fileID: 5265723106976306646}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &5514964929104394984 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4757890305250119047, guid: bc712bc3e8013ae4ab4234e581fbcb09, type: 3}

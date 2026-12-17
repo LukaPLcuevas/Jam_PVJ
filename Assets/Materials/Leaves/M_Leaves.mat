@@ -45,7 +45,7 @@ Material:
     - _Emissive: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Wind: 0
+    - _Wind: 1
     - _WindIntensity: 1
     - _WindSpeed: 0.5
     m_Colors:

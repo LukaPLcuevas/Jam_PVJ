@@ -9,9 +9,8 @@ public enum Names
 {
     Yo,
     Pablo,
-    eduardo,
+    Eduardo,
     Joaquin,
-    Placeholder4,
     Kass,
 }
 
