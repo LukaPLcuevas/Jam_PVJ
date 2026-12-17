@@ -5,6 +5,7 @@ public class LevelCompletion : MonoBehaviour
     [SerializeField] MissionList missionList;
     [SerializeField] int tasksDone = 0;
     [SerializeField] int maxTasks;
+    private bool minTasksDone = false;
     
 
     void OnEnable()
@@ -24,13 +25,13 @@ public class LevelCompletion : MonoBehaviour
     public void LevelChecker()
     {
         tasksDone++; //cada vez que una tarea de la lista se completa el contador sube
-        if (tasksDone >= maxTasks) //si se completan todas las tareas
+        if (!minTasksDone && tasksDone >= maxTasks) //si se completan todas las tareas
         {
+            minTasksDone = true;
+            
             SoundManger.Instance.PlaySound(SoundManger.SoundType.clear);
             gameObject.layer = LayerMask.NameToLayer("Raycast Detect"); //se cambia la layer para que el jugador se vaya
             MainLevelManager.Instance.completeLevels++;
-           
-            //poner un sonido que indique que se puede salir del nivel
         }
     }
 }
