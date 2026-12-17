@@ -4253,6 +4253,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Book_02
       objectReference: {fileID: 0}
+    - target: {fileID: 139814, guid: 525d19f14f3748b0b2fa10caecab6b1c, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 139814, guid: 525d19f14f3748b0b2fa10caecab6b1c, type: 3}
+      propertyPath: m_TagString
+      value: Trash
+      objectReference: {fileID: 0}
     - target: {fileID: 439814, guid: 525d19f14f3748b0b2fa10caecab6b1c, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.1703229
@@ -4316,6 +4324,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 139814, guid: 525d19f14f3748b0b2fa10caecab6b1c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1406472547}
+    - targetCorrespondingSourceObject: {fileID: 139814, guid: 525d19f14f3748b0b2fa10caecab6b1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1406472551}
   m_SourcePrefab: {fileID: 100100000, guid: 525d19f14f3748b0b2fa10caecab6b1c, type: 3}
 --- !u!1 &1406472546 stripped
 GameObject:
@@ -4334,6 +4345,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 295a9c3e6c64c2b499c18106c7a7e6e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteracObject
+--- !u!65 &1406472551
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1406472546}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.27392194, y: 0.07308124, z: 0.3188705}
+  m_Center: {x: 0, y: 0.03654035, z: 0.00000095367426}
 --- !u!1001 &1450671818
 PrefabInstance:
   m_ObjectHideFlags: 0
