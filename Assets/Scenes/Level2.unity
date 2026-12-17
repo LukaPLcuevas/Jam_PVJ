@@ -127,6 +127,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 449952542771519656, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1290044279795530751, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: bade1192fafe3ed4bb31accd2128b5e0, type: 3}
     - target: {fileID: 7036737422047237844, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
       propertyPath: m_Name
       value: DialogueManager
@@ -195,6 +203,14 @@ PrefabInstance:
       propertyPath: playerController
       value: 
       objectReference: {fileID: 584574143}
+    - target: {fileID: 8331666878756239402, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -609
+      objectReference: {fileID: 0}
+    - target: {fileID: 8331666878756239402, guid: 4fb60b2f08f35484bbd0de71562434f3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 171
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7883,7 +7899,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 224eaf9eec642ac4ab436e048be995c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dialogues
-  dialogueList: []
+  dialogueList:
+  - characterIcon: {fileID: 21300000, guid: fd29f63134415e64d985a536c8ce0e11, type: 3}
+    names: 2
+    dialogue: "Que grandes musculos tengo muak... muak\u2026"
+  - characterIcon: {fileID: 21300000, guid: 5c215b0bb1d337b49a1e4cbeac9390ad, type: 3}
+    names: 0
+    dialogue: Hola?
+  - characterIcon: {fileID: 21300000, guid: fd29f63134415e64d985a536c8ce0e11, type: 3}
+    names: 2
+    dialogue: "Disculpame, no te vi, estaba apreciando la belleza de mis m\xFAsculos"
+  - characterIcon: {fileID: 21300000, guid: fd29f63134415e64d985a536c8ce0e11, type: 3}
+    names: 2
+    dialogue: Eres el nuevo encargado de limpieza, llegas en el mejor momento
+  - characterIcon: {fileID: 21300000, guid: fd29f63134415e64d985a536c8ce0e11, type: 3}
+    names: 2
+    dialogue: "Mi casa esta un poco desordenada, y me ayudarias mucho en dejarla
+      m\xE1s limpia\r\n"
+  - characterIcon: {fileID: 21300000, guid: 5c215b0bb1d337b49a1e4cbeac9390ad, type: 3}
+    names: 0
+    dialogue: "No te preocupes, te dejar\xE9 la casa impecable para ti y tus m\xFAsculos\u2026"
 --- !u!4 &2023341198
 Transform:
   m_ObjectHideFlags: 0
