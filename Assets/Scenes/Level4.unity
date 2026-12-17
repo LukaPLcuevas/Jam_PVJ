@@ -2135,6 +2135,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -92.418
       objectReference: {fileID: 0}
+    - target: {fileID: 6548992535013836387, guid: cc4ed917a34d71e4e926903303528f7e, type: 3}
+      propertyPath: maxBrushRadius
+      value: 64
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2591,6 +2595,10 @@ PrefabInstance:
     - target: {fileID: 6252751773467234401, guid: cc4ed917a34d71e4e926903303528f7e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -87.781
+      objectReference: {fileID: 0}
+    - target: {fileID: 6548992535013836387, guid: cc4ed917a34d71e4e926903303528f7e, type: 3}
+      propertyPath: maxBrushRadius
+      value: 64
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4614,6 +4622,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: storage_jugREPAIRABLE
       objectReference: {fileID: 0}
+    - target: {fileID: 6207330632111484218, guid: 28c44fa804e73124db25ca4c79285a76, type: 3}
+      propertyPath: maxBrushRadius
+      value: 64
+      objectReference: {fileID: 0}
     - target: {fileID: 6342216043040561667, guid: 28c44fa804e73124db25ca4c79285a76, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.028595
@@ -4794,6 +4806,10 @@ PrefabInstance:
       propertyPath: objectives.Array.data[2].iconsImage
       value: 
       objectReference: {fileID: 1076857597}
+    - target: {fileID: 3729622641891157797, guid: 7ab9fdefadaa1924f941a6d6f56c1a5d, type: 3}
+      propertyPath: objectives.Array.data[0].description
+      value: Botar la basura
+      objectReference: {fileID: 0}
     - target: {fileID: 5236566877898936774, guid: 7ab9fdefadaa1924f941a6d6f56c1a5d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -429.94818
@@ -6762,6 +6778,10 @@ PrefabInstance:
     - target: {fileID: 5251152160618707818, guid: 52db1766eb00bae49b87489bfda552f3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6009014740354628240, guid: 52db1766eb00bae49b87489bfda552f3, type: 3}
+      propertyPath: maxBrushRadius
+      value: 64
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

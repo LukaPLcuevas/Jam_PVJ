@@ -7423,6 +7423,10 @@ PrefabInstance:
       propertyPath: objectives.Array.data[2].iconsImage
       value: 
       objectReference: {fileID: 1139173245}
+    - target: {fileID: 3729622641891157797, guid: 7ab9fdefadaa1924f941a6d6f56c1a5d, type: 3}
+      propertyPath: objectives.Array.data[0].description
+      value: Botar la basura
+      objectReference: {fileID: 0}
     - target: {fileID: 5236566877898936774, guid: 7ab9fdefadaa1924f941a6d6f56c1a5d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.85604
@@ -9439,7 +9443,7 @@ MonoBehaviour:
   FixedTexture: {fileID: 2800000, guid: adb060d3b36b4c04ab88084b119735af, type: 3}
   resolution: 512
   screenBrushRadius: 40
-  maxBrushRadius: 128
+  maxBrushRadius: 64
   requiredPercent: 0.6
   repairedLimit: 0.8
   missionKey: Repairable
@@ -10550,7 +10554,7 @@ MonoBehaviour:
   FixedTexture: {fileID: 2800000, guid: adb060d3b36b4c04ab88084b119735af, type: 3}
   resolution: 512
   screenBrushRadius: 40
-  maxBrushRadius: 128
+  maxBrushRadius: 64
   requiredPercent: 0.6
   repairedLimit: 0.8
   missionKey: Repairable

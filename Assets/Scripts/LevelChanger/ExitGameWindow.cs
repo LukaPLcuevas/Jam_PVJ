@@ -16,6 +16,11 @@ public class ExitGameWindow : MonoBehaviour
     [Header("Inputs")] 
     [SerializeField] InputActionReference keyActionReference;
     
+    void Start()
+    {
+        SetCanvasVisible(false);
+    }
+    
     private void OnEnable()
     {
         keyActionReference.action.started += OpenUI;

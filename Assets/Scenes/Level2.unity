@@ -5234,7 +5234,7 @@ MonoBehaviour:
   FixedTexture: {fileID: 2800000, guid: adb060d3b36b4c04ab88084b119735af, type: 3}
   resolution: 512
   screenBrushRadius: 40
-  maxBrushRadius: 128
+  maxBrushRadius: 64
   requiredPercent: 0.6
   repairedLimit: 0.8
   missionKey: Repairable
@@ -6330,7 +6330,7 @@ MonoBehaviour:
   FixedTexture: {fileID: 2800000, guid: 59d20c52a0709d04a9c8ea5046916d21, type: 3}
   resolution: 512
   screenBrushRadius: 40
-  maxBrushRadius: 128
+  maxBrushRadius: 64
   requiredPercent: 0.6
   repairedLimit: 0.8
   missionKey: Repairable
