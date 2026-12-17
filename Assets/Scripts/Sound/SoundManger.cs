@@ -16,6 +16,7 @@ public class SoundManger : MonoBehaviour
         fregar,
         door,
         croak,
+        
     }
     public static SoundManger Instance { get; private set; }
     

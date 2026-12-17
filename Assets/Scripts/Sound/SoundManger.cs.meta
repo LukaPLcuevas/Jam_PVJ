@@ -13,6 +13,7 @@ MonoImporter:
   - trash: {fileID: 8300000, guid: e358a5fb3be26c54d9055ff1fb078986, type: 3}
   - fregar: {instanceID: 0}
   - door: {instanceID: 0}
+  - croak: {fileID: 8300000, guid: 13d4bd48e8a96224c87be14af1c28f33, type: 3}
   - musicMenu: {instanceID: 0}
   - musicLevel: {instanceID: 0}
   executionOrder: 0

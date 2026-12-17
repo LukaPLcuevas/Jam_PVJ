@@ -64,6 +64,7 @@ public class MissionList : MonoBehaviour
             {
                 obj.completed = true;
                 OnTaskComplete?.Invoke(); //invocamos el evento que usaremos en level completion
+                
             }
         }
         else

@@ -26,8 +26,10 @@ public class LevelCompletion : MonoBehaviour
         tasksDone++; //cada vez que una tarea de la lista se completa el contador sube
         if (tasksDone >= maxTasks) //si se completan todas las tareas
         {
+            SoundManger.Instance.PlaySound(SoundManger.SoundType.clear);
             gameObject.layer = LayerMask.NameToLayer("Raycast Detect"); //se cambia la layer para que el jugador se vaya
             MainLevelManager.Instance.completeLevels++;
+           
             //poner un sonido que indique que se puede salir del nivel
         }
     }

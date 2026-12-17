@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 
 public class DetectObject : MonoBehaviour  // este script va en la camara del player
@@ -20,7 +21,7 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     public Image iconTrash;
     public Color colorLimit = Color. lightBlue;
     private Color originalColorLimit;
-    
+    private Coroutine soundcorrutine;
     
     //--------------color basurero
     public Renderer Dump;
@@ -220,17 +221,31 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
             if (trash >= limit)
             {
                 iconTrash.color = (Time.time % timeA < timeB) ? colorLimit : originalColorLimit;
+                
+                if (soundcorrutine == null)
+                {
+                    soundcorrutine = StartCoroutine(SoundCroak());
+                }
+
             }
-            else if (colorCollectTime > 0f)
+            
+            else  
             {
-                colorCollectTime -= Time.deltaTime;
-                iconTrash.color = colorCollect;
+                StopCroakRoutine();
+
+                if (colorCollectTime > 0f)
+                {
+                    colorCollectTime -= Time.deltaTime;
+                    iconTrash.color = colorCollect;
+                }
+                else
+                {
+                    iconTrash.color = originalColorLimit;
+                }
+                
             }
 
-            else
-            {
-                iconTrash.color = originalColorLimit;
-            }
+           
         }
     }
     
@@ -259,5 +274,35 @@ public class DetectObject : MonoBehaviour  // este script va en la camara del pl
     public void SetPointerActive(bool active)
     {
         showPointer = active;
+    }
+
+    IEnumerator SoundCroak()
+    {
+        float interval = 1f;
+
+        while (trash >= limit)
+        {
+            if (SoundManger.Instance != null)
+            {
+                SoundManger.Instance.PlaySound(SoundManger.SoundType.croak);
+            }
+
+            yield return new WaitForSeconds(interval);
+        }
+
+        soundcorrutine = null;;
+    }
+
+    private void StopCroakRoutine()
+    {
+        if (soundcorrutine != null)
+        {
+            StopCoroutine(soundcorrutine);
+            soundcorrutine = null;
+        }
+    }
+    void OnDisable()
+    {
+        StopCroakRoutine();
     }
 }

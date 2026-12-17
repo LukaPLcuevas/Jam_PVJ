@@ -673,11 +673,12 @@ MonoBehaviour:
   clickSound: {fileID: 8300000, guid: cc4764727de1e2b49ad79bfabda11d6b, type: 3}
   paso1: {fileID: 0}
   paso2: {fileID: 0}
-  clear: {fileID: 0}
+  clear: {fileID: 8300000, guid: 1f4e3e98ab8e1ff4fa0903fcb6883475, type: 3}
   recojer: {fileID: 8300000, guid: 158a10e2941a75c4daa8d0c07c62d08d, type: 3}
   trash: {fileID: 8300000, guid: e358a5fb3be26c54d9055ff1fb078986, type: 3}
   fregar: {fileID: 8300000, guid: ed1bf2f92e036c44fb53d505df9a56e7, type: 3}
   door: {fileID: 8300000, guid: c83b081f0e36acd45a997e54b5e53df2, type: 3}
+  croak: {fileID: 8300000, guid: acde79cebf87d5b43b9cdbc9c590c7b6, type: 3}
   musicMenu: {fileID: 8300000, guid: 04968887b34beae46ab604bbb96c9462, type: 3}
   musicLevel: {fileID: 8300000, guid: 7310b003f9e92a840b9bef88de9fd2a0, type: 3}
 --- !u!4 &934082273
